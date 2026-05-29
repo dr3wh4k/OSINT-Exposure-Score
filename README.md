@@ -1,7 +1,6 @@
 # OSINT-Exposure-Score
 Aggregate OSINT sources (HIBP, Shodan, GitHub, Hunter.io) in<div align="center">
 
-```
   ██████╗ ███████╗██╗███╗   ██╗████████╗
  ██╔═══██╗██╔════╝██║████╗  ██║╚══██╔══╝
  ██║   ██║███████╗██║██╔██╗ ██║   ██║
