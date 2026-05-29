@@ -71,7 +71,7 @@ La mayoría de herramientas OSINT solo **recolectan datos**. Esta los **puntúa*
 ## Instalación
 
 ```bash
-git clone https://github.com/youruser/osint-exposure-score
+git clone https://github.com/dr3wh4k/OSINT-Exposure-Score.git
 cd osint-exposure-score
 pip install -e .
 ```
