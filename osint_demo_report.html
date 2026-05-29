@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSINT Exposure Score — demo@example.com</title>
+<style>
+  :root {
+    --bg: #0F172A;
+    --surface: #1E293B;
+    --surface2: #273449;
+    --border: #334155;
+    --text: #F1F5F9;
+    --text-muted: #94A3B8;
+    --accent: #F97316;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; min-height: 100vh; }
+  .header { background: linear-gradient(135deg, #0F172A 0%, #1e3a5f 100%); border-bottom: 1px solid var(--border); padding: 2rem; }
+  .header-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
+  .logo { font-size: 1.1rem; font-weight: 700; color: #38BDF8; letter-spacing: 0.05em; }
+  .logo span { color: var(--text-muted); font-weight: 400; }
+  .target-label { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem; }
+  .score-ring { text-align: center; min-width: 130px; }
+  .score-ring svg { display: block; margin: 0 auto; }
+  .score-num { font-size: 2.4rem; font-weight: 800; color: #F97316; line-height: 1; margin-top: 0.4rem; }
+  .score-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .risk-badge { display: inline-block; padding: 0.35rem 1rem; border-radius: 999px; font-size: 0.85rem; font-weight: 700;
+                 background: #F9731622; color: #F97316; border: 1px solid #F9731655; margin-top: 0.5rem; }
+  .main { max-width: 1100px; margin: 2rem auto; padding: 0 1.5rem; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+  @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+  .card-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 1rem; }
+  .sev-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem; }
+  .sev-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .sev-name { font-size: 0.85rem; min-width: 60px; text-transform: capitalize; }
+  .sev-bar-wrap { flex: 1; background: var(--surface2); border-radius: 4px; height: 8px; overflow: hidden; }
+  .sev-bar { height: 100%; border-radius: 4px; transition: width 0.8s ease; }
+  .sev-count { font-size: 0.85rem; font-weight: 600; min-width: 20px; text-align: right; }
+  .cat-row { margin-bottom: 1rem; }
+  .cat-header { display: flex; justify-content: space-between; margin-bottom: 0.35rem; font-size: 0.85rem; }
+  .cat-bar-wrap { background: var(--surface2); border-radius: 4px; height: 10px; overflow: hidden; }
+  .cat-bar { height: 100%; border-radius: 4px; background: linear-gradient(90deg, #38BDF8, #818CF8); transition: width 0.8s ease; }
+  .section-title { font-size: 1rem; font-weight: 600; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+  .badge-count { background: var(--surface2); border-radius: 999px; padding: 0.1rem 0.6rem; font-size: 0.75rem; color: var(--text-muted); }
+  .finding { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 0.75rem; overflow: hidden; }
+  .finding-header { padding: 0.9rem 1.1rem; display: flex; align-items: center; gap: 0.75rem; cursor: pointer; user-select: none; }
+  .finding-header:hover { background: var(--surface2); }
+  .sev-pill { font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 6px; text-transform: uppercase; flex-shrink: 0; }
+  .finding-title { flex: 1; font-size: 0.9rem; }
+  .finding-source { font-size: 0.75rem; color: var(--text-muted); flex-shrink: 0; }
+  .finding-pts { font-size: 0.75rem; color: var(--text-muted); flex-shrink: 0; background: var(--surface2); padding: 0.15rem 0.5rem; border-radius: 6px; }
+  .finding-body { padding: 0.9rem 1.1rem; border-top: 1px solid var(--border); background: #0F172A; font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; display: none; }
+  .finding.open .finding-body { display: block; }
+  .chevron { transition: transform 0.2s; color: var(--text-muted); font-size: 0.75rem; }
+  .finding.open .chevron { transform: rotate(180deg); }
+  .remed { border-left: 3px solid; padding: 0.9rem 1.1rem; border-radius: 0 8px 8px 0; background: var(--surface); margin-bottom: 0.75rem; }
+  .remed-title { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; text-transform: capitalize; }
+  .remed-text { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+  .footer { text-align: center; padding: 2rem; font-size: 0.8rem; color: var(--text-muted); border-top: 1px solid var(--border); margin-top: 3rem; }
+  .filter-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .filter-btn { padding: 0.3rem 0.85rem; border-radius: 999px; font-size: 0.78rem; border: 1px solid var(--border);
+                 background: transparent; color: var(--text-muted); cursor: pointer; transition: all 0.15s; }
+  .filter-btn:hover, .filter-btn.active { background: var(--surface2); color: var(--text); border-color: #94A3B8; }
+  .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 2rem; }
+  .tab { padding: 0.75rem 1.25rem; font-size: 0.9rem; cursor: pointer; color: var(--text-muted); border-bottom: 2px solid transparent; transition: all 0.15s; }
+  .tab.active { color: var(--text); border-bottom-color: #38BDF8; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div style="flex:1">
+      <div class="logo">OSINT <span>Exposure Score</span></div>
+      <div style="font-size:1.3rem; font-weight:700; margin-top:0.4rem;">demo@example.com</div>
+      <div class="target-label">Scanned 2026-05-29 · 12 finding(s)</div>
+    </div>
+    <div class="score-ring">
+      <div class="score-num">73</div>
+      <div class="score-label">/ 100</div>
+      <div class="risk-badge">HIGH</div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">Findings by Severity</div>
+      
+            <div class="sev-row">
+              <div class="sev-dot" style="background:#EF4444"></div>
+              <div class="sev-name">critical</div>
+              <div class="sev-bar-wrap">
+                <div class="sev-bar" style="background:#EF4444; width:0%" data-width="42"></div>
+              </div>
+              <div class="sev-count" style="color:#EF4444">5</div>
+            </div>
+            <div class="sev-row">
+              <div class="sev-dot" style="background:#F97316"></div>
+              <div class="sev-name">high</div>
+              <div class="sev-bar-wrap">
+                <div class="sev-bar" style="background:#F97316; width:0%" data-width="33"></div>
+              </div>
+              <div class="sev-count" style="color:#F97316">4</div>
+            </div>
+            <div class="sev-row">
+              <div class="sev-dot" style="background:#EAB308"></div>
+              <div class="sev-name">medium</div>
+              <div class="sev-bar-wrap">
+                <div class="sev-bar" style="background:#EAB308; width:0%" data-width="8"></div>
+              </div>
+              <div class="sev-count" style="color:#EAB308">1</div>
+            </div>
+            <div class="sev-row">
+              <div class="sev-dot" style="background:#22C55E"></div>
+              <div class="sev-name">low</div>
+              <div class="sev-bar-wrap">
+                <div class="sev-bar" style="background:#22C55E; width:0%" data-width="0"></div>
+              </div>
+              <div class="sev-count" style="color:#22C55E">0</div>
+            </div>
+            <div class="sev-row">
+              <div class="sev-dot" style="background:#6B7280"></div>
+              <div class="sev-name">info</div>
+              <div class="sev-bar-wrap">
+                <div class="sev-bar" style="background:#6B7280; width:0%" data-width="17"></div>
+              </div>
+              <div class="sev-count" style="color:#6B7280">2</div>
+            </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Category Scores</div>
+      
+            <div class="cat-row">
+              <div class="cat-header">
+                <span style="text-transform:capitalize">breach</span>
+                <span style="color:var(--text-muted)">100 pts</span>
+              </div>
+              <div class="cat-bar-wrap">
+                <div class="cat-bar" style="width:0%" data-width="100"></div>
+              </div>
+            </div>
+            <div class="cat-row">
+              <div class="cat-header">
+                <span style="text-transform:capitalize">network</span>
+                <span style="color:var(--text-muted)">88 pts</span>
+              </div>
+              <div class="cat-bar-wrap">
+                <div class="cat-bar" style="width:0%" data-width="88"></div>
+              </div>
+            </div>
+            <div class="cat-row">
+              <div class="cat-header">
+                <span style="text-transform:capitalize">social</span>
+                <span style="color:var(--text-muted)">42 pts</span>
+              </div>
+              <div class="cat-bar-wrap">
+                <div class="cat-bar" style="width:0%" data-width="42"></div>
+              </div>
+            </div>
+            <div class="cat-row">
+              <div class="cat-header">
+                <span style="text-transform:capitalize">identity</span>
+                <span style="color:var(--text-muted)">21 pts</span>
+              </div>
+              <div class="cat-bar-wrap">
+                <div class="cat-bar" style="width:0%" data-width="21"></div>
+              </div>
+            </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('findings', this)">Findings</div>
+    <div class="tab" onclick="switchTab('remediations', this)">Remediation</div>
+  </div>
+
+  <div id="tab-findings" class="tab-content active">
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterFindings('all', this)">All (12)</button>
+      <button class="filter-btn" onclick="filterFindings('critical', this)" style="color:#EF4444;border-color:#EF444444">critical (5)</button><button class="filter-btn" onclick="filterFindings('high', this)" style="color:#F97316;border-color:#F9731644">high (4)</button><button class="filter-btn" onclick="filterFindings('medium', this)" style="color:#EAB308;border-color:#EAB30844">medium (1)</button><button class="filter-btn" onclick="filterFindings('info', this)" style="color:#6B7280;border-color:#6B728044">info (2)</button>
+    </div>
+    
+            <div class="finding" data-sev="critical">
+              <div class="finding-header" onclick="toggleFinding(this)">
+                <div class="sev-pill" style="background:#EF444422;color:#EF4444;border:1px solid #EF444455">critical</div>
+                <div class="finding-title">Breach: LinkedIn (2016)</div>
+                <div class="finding-source">HaveIBeenPwned</div>
+                <div class="finding-pts">+42pts</div>
+                <div class="chevron">▼</div>
+              </div>
+              <div class="finding-body">
+                Account found in 'LinkedIn' breach (2016-05-17). Exposed data: Email addresses, Passwords. Password likely compromised.
+                
+                <pre style="margin-top:0.75rem;font-size:0.75rem;background:#0a0f1a;padding:0.75rem;border-radius:6px;overflow:auto;color:#94A3B8">{
+  "name": "LinkedIn",
+  "date": "2016-05-17",
+  "pwn_count": 164611595,
+  "data_classes": [
+    "Email addresses",
+    "Passwords"
+  ],
+  "is_verified": true
+}</pre>
+              </div>
+            </div>
+            <div class="finding" data-sev="critical">
+              <div class="finding-header" onclick="toggleFinding(this)">
+                <div class="sev-pill" style="background:#EF444422;color:#EF4444;border:1px solid #EF444455">critical</div>
+                <div class="finding-title">Breach: Adobe (2013)</div>
+                <div class="finding-source">HaveIBeenPwned</div>
+                <div class="finding-pts">+42pts</div>
+                <div class="chevron">▼</div>
+              </div>
+              <div class="finding-body">
+                Account found in 'Adobe' breach (2013-10-04). Exposed data: Email addresses, Password hints, Usernames.
+                
+                <pre style="margin-top:0.75rem;font-size:0.75rem;background:#0a0f1a;padding:0.75rem;border-radius:6px;overflow:auto;color:#94A3B8">{
+  "name": "Adobe",
+  "date": "2013-10-04",
+  "pwn_count": 152445165,
+  "data_classes": [
+    "Email addresses",
+    "Password hints",
+    "Usernames"
+  ],
+  "is_verified": true
+}</pre>
+              </div>
+            </div>
+            <div class="finding" data-sev="critical">
+              <div class="finding-header" onclick="toggleFinding(this)">
+                <div class="sev-pill" style="background:#EF444422;color:#EF4444;border:1px solid #EF444455">critical</div>
+                <div class="finding-title">Credential leak: combo_list_2022</div>
+                <div class="finding-source">DeHashed</div>
+                <div class="finding-pts">+45pts</div>
+                <div class="chevron">▼</div>
+              </div>
+              <div class="finding-body">
+                Record found in 'combo_list_2022'. Password exposed. Username: demo_user
+                
+                <pre style="margin-top:0.75rem;font-size:0.75rem;background:#0a0f1a;padding:0.75rem;border-radius:6px;overflow:auto;color:#94A3B8">{
+  "database": "combo_list_2022",
+  "username": "demo_user",
+  "has_password": true
+}</pre>
+              </div>
+            </div>
+            <div class="finding" data-sev="critical">
+              <div class="finding-header" onclick="toggleFinding(this)">
+                <div class="sev-pill" style="background:#EF444422;color:#EF4444;border:1px solid #EF444455">critical</div>
+                <div class="finding-title">Open port 3306/tcp — MySQL</div>
+                <div class="finding-source">Shodan</div>
+                <div class="finding-pts">+30pts</div>
+                <div class="chevron">▼</div>
+              </div>
+              <div class="finding-body">
+                Service 'MySQL 8.0.27' exposed on 203.0.113.42:3306. Database exposed to public internet.
+                
+                <pre style="margin-top:0.75rem;font-size:0.75rem;background:#0a0f1a;padding:0.75rem;border-radius:6px;overflow:auto;color:#94A3B8">{
+  "ip": "203.0.113.42",
+  "port": 3306,
+  "product": "MySQL",
+  "version": "8.0.27",
+  "vulns": []
+}</pre>
+              </div>
+            </div>
+            <div class="finding" data-sev="critical">
+              <div class="finding-header" onclick="toggleFinding(this)">
+                <div class="sev-pill" style="background:#EF444422;color:#EF4444;border:1px solid #EF444455">critical</div>
+                <div class="finding-title">CVE: CVE-2021-44228 on port 8080</div>
+                <div class="finding-source">Shodan</div>
+                <div class="finding-pts">+39pts</div>
+                <div class="chevron">▼</div>
+              </div>
+              <div class="finding-body">
+                Log4Shell vulnerability detected on exposed service. CVSS: 10.0
+                
+                <pre style="margin-top:0.75rem;font-size:0.75rem;background:#0a0f1a;padding:0.75rem;border-radius:6px;overflow:auto;color:#94A3B8">{
+  "cve": "CVE-2021-44228",
+  "cvss": 10.0,
+  "port": 8080
+}</pre>
+              </div>
+            </div>
+            <div class="finding" data-sev="high">
+              <div class="finding-header" onclick="toggleFinding(this)">
+                <div class="sev-pill" style="background:#F9731622;color:#F97316;border:1px solid #F9731655">high</div>
+                <div class="finding-title">Open port 22/tcp — SSH</div>
+                <div class="finding-source">Shodan</div>
+                <div class="finding-pts">+18pts</div>
+                <div class="chevron">▼</div>
+              </div>
+              <div class="finding-body">
+                SSH service exposed on 203.0.113.42:22. OpenSSH 7.4.
+                
+                <pre style="margin-top:0.75rem;font-size:0.75rem;background:#0a0f1a;padding:0.75rem;border-radius:6px;overflow:auto;color:#94A3B8">{
+  "ip": "203.0.113.42",
+  "port": 22,
+  "product": "OpenSSH",
+  "version": "7.4"
+}</pre>
+              </div>
+            </div>
+            <div class="finding" data-sev="info">
+              <div class="finding-header" onclick="toggleFinding(this)">
+                <div class="sev-pill" style="background:#6B728022;color:#6B7280;border:1px solid #6B728055">info</div>
+                <div class="finding-title">14 subdomain(s) found via CT logs</div>
+                <div class="finding-source">crt.sh</div>
+                <div class="finding-pts">+0pts</div>
+                <div class="chevron">▼</div>
+              </div>
+              <div class="finding-body">
+                Certificate Transparency logs reveal 14 subdomains. Sample: api.example.com, staging.example.com, dev.example.com, admin.example.com, mail.example.com ...
+                
+                <pre style="margin-top:0.75rem;font-size:0.75rem;background:#0a0f1a;padding:0.75rem;border-radius:6px;overflow:auto;color:#94A3B8">{
+  "subdomains": [
+    {
+      "subdomain": "api.example.com"
+    },
+    {
+      "subdomain": "staging.example.com"
+    },
+    {
+      "subdomain": "dev.example.com"
+    },
+    {
+      "subdomain": "admin.example.com"
+    },
+    {
+      "subdomain": "mail.example.com"
+    }
+  ]
+}</pre>
+              </div>
+            </div>
+            <div class="finding" data-sev="high">
+              <div class="finding-header" onclick="toggleFinding(this)">
+                <div class="sev-pill" style="background:#F9731622;color:#F97316;border:1px solid #F9731655">high</div>
+                <div class="finding-title">Email in GitHub: acmecorp/backend-api</div>
+                <div class="finding-source">GitHub</div>
+                <div class="finding-pts">+22pts</div>
+                <div class="chevron">▼</div>
+              </div>
+              <div class="finding-body">
+                Email found in 'acmecorp/backend-api' at path 'config/database.yml'. Possible secrets: API Key.
+                
+                <pre style="margin-top:0.75rem;font-size:0.75rem;background:#0a0f1a;padding:0.75rem;border-radius:6px;overflow:auto;color:#94A3B8">{
+  "repo": "acmecorp/backend-api",
+  "file": "config/database.yml",
+  "url": "https://github.com/acmecorp/backend-api/blob/main/config/database.yml",
+  "is_private": false
+}</pre>
+              </div>
+            </div>
+            <div class="finding" data-sev="high">
+              <div class="finding-header" onclick="toggleFinding(this)">
+                <div class="sev-pill" style="background:#F9731622;color:#F97316;border:1px solid #F9731655">high</div>
+                <div class="finding-title">Domain in config file: demo-org/infra-scripts</div>
+                <div class="finding-source">GitHub</div>
+                <div class="finding-pts">+20pts</div>
+                <div class="chevron">▼</div>
+              </div>
+              <div class="finding-body">
+                Domain 'example.com' found in '.env.example' of repo 'demo-org/infra-scripts'. File may contain sensitive configuration.
+                
+                <pre style="margin-top:0.75rem;font-size:0.75rem;background:#0a0f1a;padding:0.75rem;border-radius:6px;overflow:auto;color:#94A3B8">{
+  "repo": "demo-org/infra-scripts",
+  "file": ".env.example",
+  "url": "https://github.com/demo-org/infra-scripts/blob/main/.env.example"
+}</pre>
+              </div>
+            </div>
+            <div class="finding" data-sev="info">
+              <div class="finding-header" onclick="toggleFinding(this)">
+                <div class="sev-pill" style="background:#6B728022;color:#6B7280;border:1px solid #6B728055">info</div>
+                <div class="finding-title">4 Google dork queries generated</div>
+                <div class="finding-source">Google Dorks (manual)</div>
+                <div class="finding-pts">+0pts</div>
+                <div class="chevron">▼</div>
+              </div>
+              <div class="finding-body">
+                These dork queries can reveal indexed sensitive files. Run them manually in Google or via Google Custom Search API.
+                <div style='margin-top:0.75rem'><div style='font-size:0.8rem;color:#94A3B8;margin-bottom:0.5rem'>Run these in Google:</div><div style="font-family:monospace;font-size:0.78rem;background:#0a0f1a;padding:0.4rem 0.7rem;border-radius:4px;margin-bottom:0.35rem;color:#38BDF8">site:example.com ext:env OR ext:cfg OR ext:conf -site:github.com</div><div style="font-family:monospace;font-size:0.78rem;background:#0a0f1a;padding:0.4rem 0.7rem;border-radius:4px;margin-bottom:0.35rem;color:#38BDF8">site:example.com inurl:admin OR inurl:login OR inurl:dashboard</div><div style="font-family:monospace;font-size:0.78rem;background:#0a0f1a;padding:0.4rem 0.7rem;border-radius:4px;margin-bottom:0.35rem;color:#38BDF8">site:example.com filetype:sql OR filetype:db</div><div style="font-family:monospace;font-size:0.78rem;background:#0a0f1a;padding:0.4rem 0.7rem;border-radius:4px;margin-bottom:0.35rem;color:#38BDF8">"@example.com" password OR credentials</div></div>
+                <pre style="margin-top:0.75rem;font-size:0.75rem;background:#0a0f1a;padding:0.75rem;border-radius:6px;overflow:auto;color:#94A3B8">{
+  "dorks": [
+    "site:example.com ext:env OR ext:cfg OR ext:conf -site:github.com",
+    "site:example.com inurl:admin OR inurl:login OR inurl:dashboard",
+    "site:example.com filetype:sql OR filetype:db",
+    "\"@example.com\" password OR credentials"
+  ]
+}</pre>
+              </div>
+            </div>
+            <div class="finding" data-sev="high">
+              <div class="finding-header" onclick="toggleFinding(this)">
+                <div class="sev-pill" style="background:#F9731622;color:#F97316;border:1px solid #F9731655">high</div>
+                <div class="finding-title">47 email(s) indexed for example.com</div>
+                <div class="finding-source">Hunter.io</div>
+                <div class="finding-pts">+13pts</div>
+                <div class="chevron">▼</div>
+              </div>
+              <div class="finding-body">
+                Hunter.io has 47 publicly indexed emails for 'Example Corp'. Email pattern detected: {first}@example.com. This enables targeted phishing and social engineering.
+                
+                <pre style="margin-top:0.75rem;font-size:0.75rem;background:#0a0f1a;padding:0.75rem;border-radius:6px;overflow:auto;color:#94A3B8">{
+  "domain": "example.com",
+  "organization": "Example Corp",
+  "pattern": "{first}",
+  "total": 47,
+  "sample_emails": [
+    "alice@example.com",
+    "bob@example.com",
+    "info@example.com"
+  ]
+}</pre>
+              </div>
+            </div>
+            <div class="finding" data-sev="medium">
+              <div class="finding-header" onclick="toggleFinding(this)">
+                <div class="sev-pill" style="background:#EAB30822;color:#EAB308;border:1px solid #EAB30855">medium</div>
+                <div class="finding-title">Employee exposed: alice@example.com</div>
+                <div class="finding-source">Hunter.io</div>
+                <div class="finding-pts">+8pts</div>
+                <div class="chevron">▼</div>
+              </div>
+              <div class="finding-body">
+                Employee 'alice@example.com' with role 'CTO' is publicly indexed. LinkedIn: linkedin.com/in/alice-example Confidence: 95%
+                
+                <pre style="margin-top:0.75rem;font-size:0.75rem;background:#0a0f1a;padding:0.75rem;border-radius:6px;overflow:auto;color:#94A3B8">{
+  "email": "alice@example.com",
+  "position": "CTO",
+  "linkedin": "linkedin.com/in/alice-example",
+  "confidence": 95
+}</pre>
+              </div>
+            </div>
+  </div>
+
+  <div id="tab-remediations" class="tab-content">
+    <div class="section-title">Actionable Steps</div>
+            <div class="remed" style="border-color:#EF4444">
+              <div class="remed-title" style="color:#EF4444">breach</div>
+              <div class="remed-text">Rotate all passwords found in breach data immediately. Enable MFA on all accounts. Use a password manager.</div>
+            </div>
+            <div class="remed" style="border-color:#EF4444">
+              <div class="remed-title" style="color:#EF4444">credential leak</div>
+              <div class="remed-text">Credentials were found in a data dump. Change them now and check for reuse across services.</div>
+            </div>
+            <div class="remed" style="border-color:#EF4444">
+              <div class="remed-title" style="color:#EF4444">cve</div>
+              <div class="remed-text">Patch exposed services with known CVEs. Consider WAF or IP allowlisting.</div>
+            </div>
+            <div class="remed" style="border-color:#F97316">
+              <div class="remed-title" style="color:#F97316">exposed service</div>
+              <div class="remed-text">Restrict exposed ports via firewall rules. Disable unnecessary services. Never expose databases (MySQL, Redis, MongoDB) to the public internet.</div>
+            </div>
+            <div class="remed" style="border-color:#F97316">
+              <div class="remed-title" style="color:#F97316">github exposure</div>
+              <div class="remed-text">Audit public GitHub repos for secrets. Use git-secrets or truffleHog. Rotate any exposed tokens or API keys immediately.</div>
+            </div>
+            <div class="remed" style="border-color:#F97316">
+              <div class="remed-title" style="color:#F97316">github config exposure</div>
+              <div class="remed-text">Move config files with credentials out of version control. Add .env to .gitignore and use environment variables.</div>
+            </div>
+            <div class="remed" style="border-color:#EAB308">
+              <div class="remed-title" style="color:#EAB308">email exposure</div>
+              <div class="remed-text">Use email aliases for public-facing addresses. Train employees on phishing awareness.</div>
+            </div>
+            <div class="remed" style="border-color:#EAB308">
+              <div class="remed-title" style="color:#EAB308">subdomain exposure</div>
+              <div class="remed-text">Audit all subdomains. Remove unused ones to reduce attack surface. Check for subdomain takeover vulnerabilities.</div>
+            </div>
+            <div class="remed" style="border-color:#EAB308">
+              <div class="remed-title" style="color:#EAB308">employee exposure</div>
+              <div class="remed-text">Reduce public employee information. Use role-based email aliases. Implement phishing simulation training.</div>
+            </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Generated by <strong>osint-exposure-score</strong> · github.com/youruser/osint-exposure-score<br>
+  For authorized security assessments only. Not for use on targets without permission.
+</div>
+
+<script>
+function switchTab(name, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tab-' + name).classList.add('active');
+}
+
+function toggleFinding(el) {
+  el.closest('.finding').classList.toggle('open');
+}
+
+function filterFindings(sev, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.finding').forEach(f => {
+    if (sev === 'all' || f.dataset.sev === sev) {
+      f.style.display = '';
+    } else {
+      f.style.display = 'none';
+    }
+  });
+}
+
+// Animate bars on load
+window.addEventListener('load', () => {
+  document.querySelectorAll('[data-width]').forEach(el => {
+    el.style.width = el.dataset.width + '%';
+  });
+});
+</script>
+</body>
+</html>
