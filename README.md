@@ -13,7 +13,7 @@ Aggregate OSINT sources (HIBP, Shodan, GitHub, Hunter.io) in<div align="center">
  ██╔══╝   ██╔██╗ ██╔═══╝ ██║   ██║╚════██║██║   ██║██╔══██╗██╔══╝
  ███████╗██╔╝ ██╗██║     ╚██████╔╝███████║╚██████╔╝██║  ██║███████╗
  ╚══════╝╚═╝  ╚═╝╚═╝      ╚═════╝ ╚══════╝ ╚═════╝ ╚═╝  ╚═╝╚══════╝
-```
+
 
 ### **Find your attack surface before attackers do**
 *Aggregate public OSINT sources into a single weighted exposure score*
