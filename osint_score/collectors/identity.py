@@ -78,7 +78,7 @@ class IdentityCollector(BaseCollector):
                     emp_email = emp.get("value", "")
                     position = emp.get("position", "")
                     linkedin = emp.get("linkedin", "")
-                    confidence = emp.get("confidence", 0)
+                    confidence = emp.get("confidence")
 
                     if position and any(
                         kw in position.lower()
@@ -93,7 +93,7 @@ class IdentityCollector(BaseCollector):
                                 description=(
                                     f"Employee '{emp_email}' with role '{position}' is publicly indexed. "
                                     + (f"LinkedIn: {linkedin}" if linkedin else "")
-                                    + f" Confidence: {confidence}%"
+                                    + (f" Confidence: {confidence}%" if confidence is not None else "")
                                 ),
                                 raw={
                                     "email": emp_email,
@@ -140,6 +140,7 @@ class IdentityCollector(BaseCollector):
                                 + ("Uses disposable email provider." if disposable else "")
                             ),
                             raw={
+                                "email": email,
                                 "status": status,
                                 "score": score,
                                 "disposable": disposable,

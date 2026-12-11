@@ -3,7 +3,7 @@
 import json
 from html import escape
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime, timezone
 
 
 COVERAGE_LABELS = {
@@ -45,15 +45,6 @@ SEV_COLOR = {
     "info":     "#6B7280",
 }
 
-SEV_BG = {
-    "critical": "#FEF2F2",
-    "high":     "#FFF7ED",
-    "medium":   "#FEFCE8",
-    "low":      "#F0FDF4",
-    "info":     "#F9FAFB",
-}
-
-
 class HTMLReporter:
     def save(self, scored: dict, output_path: str):
         html = self._render(scored)
@@ -67,7 +58,7 @@ class HTMLReporter:
         remediations = s.get("remediations", [])
         category_scores = s.get("category_scores", {})
         severity_counts = s.get("severity_counts", {})
-        timestamp = s.get("scan_timestamp", datetime.utcnow().isoformat())
+        timestamp = s.get("scan_timestamp") or datetime.now(timezone.utc).isoformat()
 
         coverage = s.get("coverage")
         coverage_html = self._render_coverage(coverage) if coverage else ""
@@ -82,7 +73,7 @@ class HTMLReporter:
             else "#22C55E"
         )
 
-        target_display = target.get("email") or target.get("domain") or "Unknown Target"
+        target_display = escape(target.get("email") or target.get("domain") or "Unknown Target")
 
         findings_html = self._render_findings(findings)
         remediations_html = self._render_remediations(remediations)
@@ -157,7 +148,17 @@ class HTMLReporter:
   .finding-header:hover {{ background: var(--surface2); }}
   .sev-pill {{ font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 6px; text-transform: uppercase; flex-shrink: 0; }}
   .finding-title {{ flex: 1; font-size: 0.9rem; }}
-  .finding-source {{ font-size: 0.75rem; color: var(--text-muted); flex-shrink: 0; }}
+  .finding-source {{ font-size: 0.75rem; color: var(--text-muted); max-width: 22ch; }}
+  .finding-source small {{ display: block; }}
+  .evidence {{ margin-top: 0.75rem; overflow-x: auto; }}
+  .evidence table {{ width: 100%; text-align: left; border-collapse: collapse; }}
+  .evidence th, .evidence td {{ padding: 0.3rem; border-bottom: 1px solid var(--border); vertical-align: top; }}
+  .evidence small {{ display: block; }}
+  @media (max-width: 640px) {{
+    .finding-header {{ flex-wrap: wrap; }}
+    .finding-title {{ flex-basis: 65%; }}
+    .finding-source {{ max-width: none; flex: 1; }}
+  }}
   .finding-pts {{ font-size: 0.75rem; color: var(--text-muted); flex-shrink: 0; background: var(--surface2); padding: 0.15rem 0.5rem; border-radius: 6px; }}
   .finding-body {{ padding: 0.9rem 1.1rem; border-top: 1px solid var(--border); background: #0F172A; font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; display: none; }}
   .finding.open .finding-body {{ display: block; }}
@@ -185,7 +186,7 @@ class HTMLReporter:
     <div style="flex:1">
       <div class="logo">OSINT <span>Exposure Score</span></div>
       <div style="font-size:1.3rem; font-weight:700; margin-top:0.4rem;">{target_display}</div>
-      <div class="target-label">Scanned {timestamp[:10]} · {len(findings)} finding(s)</div>
+      <div class="target-label">Scanned {escape(timestamp[:10])} · {len(findings)} finding(s)</div>
     </div>
     <div class="score-ring">
       <div class="score-num">{score_display}</div>
@@ -358,30 +359,62 @@ window.addEventListener('load', () => {{
             return f"HTTP {reason[5:]}"
         return escape(REASON_LABELS.get(reason, reason))
 
+    @staticmethod
+    def _render_evidence(evidence: list[dict]) -> str:
+        if not evidence:
+            return ""
+        rows = []
+        for observation in evidence:
+            source = escape(observation["source"])
+            kind = escape(observation["type"].replace("_", " "))
+            severity = escape(observation["severity"].capitalize())
+            observed = escape(observation["observed_at"])
+            date = escape(observation["source_date"] or "—")
+            confidence = escape(observation["confidence"].capitalize())
+            reason = escape(observation["confidence_reason"])
+            rows.append(
+                f'<tr><th scope="row">{source}<small>{kind} · {severity}</small></th>'
+                f"<td>{observed}</td><td>{date}</td>"
+                f"<td>{confidence}<small>{reason}</small></td></tr>"
+            )
+        return f"""
+                <div class="evidence">
+                  <table>
+                    <caption>Evidence</caption>
+                    <thead><tr><th scope="col">Source</th><th scope="col">Observed at (UTC)</th>
+                      <th scope="col">Date from source</th><th scope="col">Confidence</th></tr></thead>
+                    <tbody>{"".join(rows)}</tbody>
+                  </table>
+                </div>"""
+
     def _render_findings(self, findings: list) -> str:
         if not findings:
             return '<div style="color:var(--text-muted);text-align:center;padding:2rem">No findings</div>'
         html = ""
         for f in findings:
-            sev = f.get("severity", "info")
+            sev = escape(f.get("severity", "info"))
             color = SEV_COLOR.get(sev, "#6B7280")
-            bg = SEV_BG.get(sev, "#F9FAFB")
-            title = f.get("title", "")
-            desc = f.get("description", "")
-            source = f.get("source", "")
+            title = escape(f.get("title", ""))
+            desc = escape(f.get("description", ""))
+            source = escape(", ".join(f.get("sources", [f.get("source", "")])))
+            confidence = f.get("confidence")
+            confidence_html = (
+                f"<small>Confidence: {escape(confidence.capitalize())}</small>" if confidence else ""
+            )
+            evidence_html = self._render_evidence(f.get("evidence", []))
             pts = f.get("points", 0)
             ftype = f.get("type", "")
             raw = f.get("raw", {})
             raw_html = ""
             if raw:
-                raw_str = json.dumps(raw, indent=2, default=str)
+                raw_str = escape(json.dumps(raw, indent=2, default=str))
                 raw_html = f'<pre style="margin-top:0.75rem;font-size:0.75rem;background:#0a0f1a;padding:0.75rem;border-radius:6px;overflow:auto;color:#94A3B8">{raw_str}</pre>'
 
             dorks_html = ""
             if ftype == "google_dorks" and isinstance(raw.get("dorks"), list):
                 dorks_html = "<div style='margin-top:0.75rem'><div style='font-size:0.8rem;color:#94A3B8;margin-bottom:0.5rem'>Run these in Google:</div>"
                 for d in raw["dorks"]:
-                    dorks_html += f'<div style="font-family:monospace;font-size:0.78rem;background:#0a0f1a;padding:0.4rem 0.7rem;border-radius:4px;margin-bottom:0.35rem;color:#38BDF8">{d}</div>'
+                    dorks_html += f'<div style="font-family:monospace;font-size:0.78rem;background:#0a0f1a;padding:0.4rem 0.7rem;border-radius:4px;margin-bottom:0.35rem;color:#38BDF8">{escape(d)}</div>'
                 dorks_html += "</div>"
 
             html += f"""
@@ -389,12 +422,13 @@ window.addEventListener('load', () => {{
               <div class="finding-header" onclick="toggleFinding(this)">
                 <div class="sev-pill" style="background:{color}22;color:{color};border:1px solid {color}55">{sev}</div>
                 <div class="finding-title">{title}</div>
-                <div class="finding-source">{source}</div>
+                <div class="finding-source">{source}{confidence_html}</div>
                 <div class="finding-pts">+{pts:.0f}pts</div>
                 <div class="chevron">▼</div>
               </div>
               <div class="finding-body">
                 {desc}
+                {evidence_html}
                 {dorks_html}
                 {raw_html}
               </div>

@@ -56,7 +56,17 @@
   .finding-header:hover { background: var(--surface2); }
   .sev-pill { font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 6px; text-transform: uppercase; flex-shrink: 0; }
   .finding-title { flex: 1; font-size: 0.9rem; }
-  .finding-source { font-size: 0.75rem; color: var(--text-muted); flex-shrink: 0; }
+  .finding-source { font-size: 0.75rem; color: var(--text-muted); max-width: 22ch; }
+  .finding-source small { display: block; }
+  .evidence { margin-top: 0.75rem; overflow-x: auto; }
+  .evidence table { width: 100%; text-align: left; border-collapse: collapse; }
+  .evidence th, .evidence td { padding: 0.3rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .evidence small { display: block; }
+  @media (max-width: 640px) {
+    .finding-header { flex-wrap: wrap; }
+    .finding-title { flex-basis: 65%; }
+    .finding-source { max-width: none; flex: 1; }
+  }
   .finding-pts { font-size: 0.75rem; color: var(--text-muted); flex-shrink: 0; background: var(--surface2); padding: 0.15rem 0.5rem; border-radius: 6px; }
   .finding-body { padding: 0.9rem 1.1rem; border-top: 1px solid var(--border); background: #0F172A; font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; display: none; }
   .finding.open .finding-body { display: block; }
@@ -105,7 +115,7 @@
       <table>
         <thead><tr><th scope="col">Source</th><th scope="col">Status</th>
           <th scope="col">Findings</th></tr></thead>
-        <tbody><tr><th scope="row">Have I Been Pwned</th><td>Checked</td><td>2</td></tr><tr><th scope="row">DeHashed</th><td>Checked</td><td>1</td></tr><tr><th scope="row">Shodan</th><td>Checked</td><td>3</td></tr><tr><th scope="row">crt.sh</th><td>Checked</td><td>1</td></tr><tr><th scope="row">GitHub</th><td>Checked</td><td>2</td></tr><tr><th scope="row">Google (manual)</th><td>Manual only<small>Suggested queries only</small></td><td>—</td></tr><tr><th scope="row">Hunter.io</th><td>Checked</td><td>2</td></tr></tbody>
+        <tbody><tr><th scope="row">Have I Been Pwned</th><td>Checked</td><td>2</td></tr><tr><th scope="row">DeHashed</th><td>Checked</td><td>2</td></tr><tr><th scope="row">Shodan</th><td>Checked</td><td>3</td></tr><tr><th scope="row">crt.sh</th><td>Checked</td><td>1</td></tr><tr><th scope="row">GitHub</th><td>Checked</td><td>2</td></tr><tr><th scope="row">Google (manual)</th><td>Manual only<small>Suggested queries only</small></td><td>—</td></tr><tr><th scope="row">Hunter.io</th><td>Checked</td><td>2</td></tr></tbody>
       </table>
     </div>
   </section>
@@ -212,22 +222,31 @@
               <div class="finding-header" onclick="toggleFinding(this)">
                 <div class="sev-pill" style="background:#EF444422;color:#EF4444;border:1px solid #EF444455">critical</div>
                 <div class="finding-title">Breach: LinkedIn (2016)</div>
-                <div class="finding-source">HaveIBeenPwned</div>
+                <div class="finding-source">DeHashed, HaveIBeenPwned<small>Confidence: High</small></div>
                 <div class="finding-pts">+42pts</div>
                 <div class="chevron">▼</div>
               </div>
               <div class="finding-body">
-                Account found in 'LinkedIn' breach (2016-05-17). Exposed data: Email addresses, Passwords. Password likely compromised.
+                Account found in &#x27;LinkedIn&#x27; breach (2016-05-17). Exposed data: Email addresses, Passwords. Password likely compromised.
+                
+                <div class="evidence">
+                  <table>
+                    <caption>Evidence</caption>
+                    <thead><tr><th scope="col">Source</th><th scope="col">Observed at (UTC)</th>
+                      <th scope="col">Date from source</th><th scope="col">Confidence</th></tr></thead>
+                    <tbody><tr><th scope="row">HaveIBeenPwned<small>breach · Critical</small></th><td>2026-12-11T07:39:13Z</td><td>2016-05-17</td><td>High<small>Provider marks the breach as verified.</small></td></tr><tr><th scope="row">DeHashed<small>credential leak · Critical</small></th><td>2026-12-11T07:39:13Z</td><td>—</td><td>Low<small>Indexed record without independent verification.</small></td></tr></tbody>
+                  </table>
+                </div>
                 
                 <pre style="margin-top:0.75rem;font-size:0.75rem;background:#0a0f1a;padding:0.75rem;border-radius:6px;overflow:auto;color:#94A3B8">{
-  "name": "LinkedIn",
-  "date": "2016-05-17",
-  "pwn_count": 164611595,
-  "data_classes": [
-    "Email addresses",
-    "Passwords"
+  &quot;name&quot;: &quot;LinkedIn&quot;,
+  &quot;date&quot;: &quot;2016-05-17&quot;,
+  &quot;pwn_count&quot;: 164611595,
+  &quot;data_classes&quot;: [
+    &quot;Email addresses&quot;,
+    &quot;Passwords&quot;
   ],
-  "is_verified": true
+  &quot;is_verified&quot;: true
 }</pre>
               </div>
             </div>
@@ -235,23 +254,32 @@
               <div class="finding-header" onclick="toggleFinding(this)">
                 <div class="sev-pill" style="background:#EF444422;color:#EF4444;border:1px solid #EF444455">critical</div>
                 <div class="finding-title">Breach: Adobe (2013)</div>
-                <div class="finding-source">HaveIBeenPwned</div>
+                <div class="finding-source">HaveIBeenPwned<small>Confidence: High</small></div>
                 <div class="finding-pts">+42pts</div>
                 <div class="chevron">▼</div>
               </div>
               <div class="finding-body">
-                Account found in 'Adobe' breach (2013-10-04). Exposed data: Email addresses, Password hints, Usernames.
+                Account found in &#x27;Adobe&#x27; breach (2013-10-04). Exposed data: Email addresses, Password hints, Usernames.
+                
+                <div class="evidence">
+                  <table>
+                    <caption>Evidence</caption>
+                    <thead><tr><th scope="col">Source</th><th scope="col">Observed at (UTC)</th>
+                      <th scope="col">Date from source</th><th scope="col">Confidence</th></tr></thead>
+                    <tbody><tr><th scope="row">HaveIBeenPwned<small>breach · Critical</small></th><td>2026-12-11T07:39:13Z</td><td>2013-10-04</td><td>High<small>Provider marks the breach as verified.</small></td></tr></tbody>
+                  </table>
+                </div>
                 
                 <pre style="margin-top:0.75rem;font-size:0.75rem;background:#0a0f1a;padding:0.75rem;border-radius:6px;overflow:auto;color:#94A3B8">{
-  "name": "Adobe",
-  "date": "2013-10-04",
-  "pwn_count": 152445165,
-  "data_classes": [
-    "Email addresses",
-    "Password hints",
-    "Usernames"
+  &quot;name&quot;: &quot;Adobe&quot;,
+  &quot;date&quot;: &quot;2013-10-04&quot;,
+  &quot;pwn_count&quot;: 152445165,
+  &quot;data_classes&quot;: [
+    &quot;Email addresses&quot;,
+    &quot;Password hints&quot;,
+    &quot;Usernames&quot;
   ],
-  "is_verified": true
+  &quot;is_verified&quot;: true
 }</pre>
               </div>
             </div>
@@ -259,17 +287,26 @@
               <div class="finding-header" onclick="toggleFinding(this)">
                 <div class="sev-pill" style="background:#EF444422;color:#EF4444;border:1px solid #EF444455">critical</div>
                 <div class="finding-title">Credential leak: combo_list_2022</div>
-                <div class="finding-source">DeHashed</div>
+                <div class="finding-source">DeHashed<small>Confidence: Low</small></div>
                 <div class="finding-pts">+45pts</div>
                 <div class="chevron">▼</div>
               </div>
               <div class="finding-body">
-                Record found in 'combo_list_2022'. Password exposed. Username: demo_user
+                Record found in &#x27;combo_list_2022&#x27;. Password exposed. Username: demo_user
+                
+                <div class="evidence">
+                  <table>
+                    <caption>Evidence</caption>
+                    <thead><tr><th scope="col">Source</th><th scope="col">Observed at (UTC)</th>
+                      <th scope="col">Date from source</th><th scope="col">Confidence</th></tr></thead>
+                    <tbody><tr><th scope="row">DeHashed<small>credential leak · Critical</small></th><td>2026-12-11T07:39:13Z</td><td>—</td><td>Low<small>Indexed record without independent verification.</small></td></tr></tbody>
+                  </table>
+                </div>
                 
                 <pre style="margin-top:0.75rem;font-size:0.75rem;background:#0a0f1a;padding:0.75rem;border-radius:6px;overflow:auto;color:#94A3B8">{
-  "database": "combo_list_2022",
-  "username": "demo_user",
-  "has_password": true
+  &quot;database&quot;: &quot;combo_list_2022&quot;,
+  &quot;username&quot;: &quot;demo_user&quot;,
+  &quot;has_password&quot;: true
 }</pre>
               </div>
             </div>
@@ -277,19 +314,28 @@
               <div class="finding-header" onclick="toggleFinding(this)">
                 <div class="sev-pill" style="background:#EF444422;color:#EF4444;border:1px solid #EF444455">critical</div>
                 <div class="finding-title">Open port 3306/tcp — MySQL</div>
-                <div class="finding-source">Shodan</div>
+                <div class="finding-source">Shodan<small>Confidence: Medium</small></div>
                 <div class="finding-pts">+30pts</div>
                 <div class="chevron">▼</div>
               </div>
               <div class="finding-body">
-                Service 'MySQL 8.0.27' exposed on 203.0.113.42:3306. Database exposed to public internet.
+                Service &#x27;MySQL 8.0.27&#x27; exposed on 203.0.113.42:3306. Database exposed to public internet.
+                
+                <div class="evidence">
+                  <table>
+                    <caption>Evidence</caption>
+                    <thead><tr><th scope="col">Source</th><th scope="col">Observed at (UTC)</th>
+                      <th scope="col">Date from source</th><th scope="col">Confidence</th></tr></thead>
+                    <tbody><tr><th scope="row">Shodan<small>exposed service · Critical</small></th><td>2026-12-11T07:39:13Z</td><td>—</td><td>Medium<small>Observation reported by the provider.</small></td></tr></tbody>
+                  </table>
+                </div>
                 
                 <pre style="margin-top:0.75rem;font-size:0.75rem;background:#0a0f1a;padding:0.75rem;border-radius:6px;overflow:auto;color:#94A3B8">{
-  "ip": "203.0.113.42",
-  "port": 3306,
-  "product": "MySQL",
-  "version": "8.0.27",
-  "vulns": []
+  &quot;ip&quot;: &quot;203.0.113.42&quot;,
+  &quot;port&quot;: 3306,
+  &quot;product&quot;: &quot;MySQL&quot;,
+  &quot;version&quot;: &quot;8.0.27&quot;,
+  &quot;vulns&quot;: []
 }</pre>
               </div>
             </div>
@@ -297,17 +343,26 @@
               <div class="finding-header" onclick="toggleFinding(this)">
                 <div class="sev-pill" style="background:#EF444422;color:#EF4444;border:1px solid #EF444455">critical</div>
                 <div class="finding-title">CVE: CVE-2021-44228 on port 8080</div>
-                <div class="finding-source">Shodan</div>
+                <div class="finding-source">Shodan<small>Confidence: Low</small></div>
                 <div class="finding-pts">+39pts</div>
                 <div class="chevron">▼</div>
               </div>
               <div class="finding-body">
                 Log4Shell vulnerability detected on exposed service. CVSS: 10.0
                 
+                <div class="evidence">
+                  <table>
+                    <caption>Evidence</caption>
+                    <thead><tr><th scope="col">Source</th><th scope="col">Observed at (UTC)</th>
+                      <th scope="col">Date from source</th><th scope="col">Confidence</th></tr></thead>
+                    <tbody><tr><th scope="row">Shodan<small>cve · Critical</small></th><td>2026-12-11T07:39:13Z</td><td>—</td><td>Low<small>Provider reports a CVE without a verification flag.</small></td></tr></tbody>
+                  </table>
+                </div>
+                
                 <pre style="margin-top:0.75rem;font-size:0.75rem;background:#0a0f1a;padding:0.75rem;border-radius:6px;overflow:auto;color:#94A3B8">{
-  "cve": "CVE-2021-44228",
-  "cvss": 10.0,
-  "port": 8080
+  &quot;cve&quot;: &quot;CVE-2021-44228&quot;,
+  &quot;cvss&quot;: 10.0,
+  &quot;port&quot;: 8080
 }</pre>
               </div>
             </div>
@@ -315,18 +370,27 @@
               <div class="finding-header" onclick="toggleFinding(this)">
                 <div class="sev-pill" style="background:#F9731622;color:#F97316;border:1px solid #F9731655">high</div>
                 <div class="finding-title">Open port 22/tcp — SSH</div>
-                <div class="finding-source">Shodan</div>
+                <div class="finding-source">Shodan<small>Confidence: Medium</small></div>
                 <div class="finding-pts">+18pts</div>
                 <div class="chevron">▼</div>
               </div>
               <div class="finding-body">
                 SSH service exposed on 203.0.113.42:22. OpenSSH 7.4.
                 
+                <div class="evidence">
+                  <table>
+                    <caption>Evidence</caption>
+                    <thead><tr><th scope="col">Source</th><th scope="col">Observed at (UTC)</th>
+                      <th scope="col">Date from source</th><th scope="col">Confidence</th></tr></thead>
+                    <tbody><tr><th scope="row">Shodan<small>exposed service · High</small></th><td>2026-12-11T07:39:13Z</td><td>—</td><td>Medium<small>Observation reported by the provider.</small></td></tr></tbody>
+                  </table>
+                </div>
+                
                 <pre style="margin-top:0.75rem;font-size:0.75rem;background:#0a0f1a;padding:0.75rem;border-radius:6px;overflow:auto;color:#94A3B8">{
-  "ip": "203.0.113.42",
-  "port": 22,
-  "product": "OpenSSH",
-  "version": "7.4"
+  &quot;ip&quot;: &quot;203.0.113.42&quot;,
+  &quot;port&quot;: 22,
+  &quot;product&quot;: &quot;OpenSSH&quot;,
+  &quot;version&quot;: &quot;7.4&quot;
 }</pre>
               </div>
             </div>
@@ -334,29 +398,38 @@
               <div class="finding-header" onclick="toggleFinding(this)">
                 <div class="sev-pill" style="background:#6B728022;color:#6B7280;border:1px solid #6B728055">info</div>
                 <div class="finding-title">14 subdomain(s) found via CT logs</div>
-                <div class="finding-source">crt.sh</div>
+                <div class="finding-source">crt.sh<small>Confidence: High</small></div>
                 <div class="finding-pts">+0pts</div>
                 <div class="chevron">▼</div>
               </div>
               <div class="finding-body">
                 Certificate Transparency logs reveal 14 subdomains. Sample: api.example.com, staging.example.com, dev.example.com, admin.example.com, mail.example.com ...
                 
+                <div class="evidence">
+                  <table>
+                    <caption>Evidence</caption>
+                    <thead><tr><th scope="col">Source</th><th scope="col">Observed at (UTC)</th>
+                      <th scope="col">Date from source</th><th scope="col">Confidence</th></tr></thead>
+                    <tbody><tr><th scope="row">crt.sh<small>subdomain exposure · Info</small></th><td>2026-12-11T07:39:13Z</td><td>—</td><td>High<small>Names observed in published certificate records.</small></td></tr></tbody>
+                  </table>
+                </div>
+                
                 <pre style="margin-top:0.75rem;font-size:0.75rem;background:#0a0f1a;padding:0.75rem;border-radius:6px;overflow:auto;color:#94A3B8">{
-  "subdomains": [
+  &quot;subdomains&quot;: [
     {
-      "subdomain": "api.example.com"
+      &quot;subdomain&quot;: &quot;api.example.com&quot;
     },
     {
-      "subdomain": "staging.example.com"
+      &quot;subdomain&quot;: &quot;staging.example.com&quot;
     },
     {
-      "subdomain": "dev.example.com"
+      &quot;subdomain&quot;: &quot;dev.example.com&quot;
     },
     {
-      "subdomain": "admin.example.com"
+      &quot;subdomain&quot;: &quot;admin.example.com&quot;
     },
     {
-      "subdomain": "mail.example.com"
+      &quot;subdomain&quot;: &quot;mail.example.com&quot;
     }
   ]
 }</pre>
@@ -366,18 +439,27 @@
               <div class="finding-header" onclick="toggleFinding(this)">
                 <div class="sev-pill" style="background:#F9731622;color:#F97316;border:1px solid #F9731655">high</div>
                 <div class="finding-title">Email in GitHub: acmecorp/backend-api</div>
-                <div class="finding-source">GitHub</div>
+                <div class="finding-source">GitHub<small>Confidence: Low</small></div>
                 <div class="finding-pts">+22pts</div>
                 <div class="chevron">▼</div>
               </div>
               <div class="finding-body">
-                Email found in 'acmecorp/backend-api' at path 'config/database.yml'. Possible secrets: API Key.
+                Email found in &#x27;acmecorp/backend-api&#x27; at path &#x27;config/database.yml&#x27;. Possible secrets: API Key.
+                
+                <div class="evidence">
+                  <table>
+                    <caption>Evidence</caption>
+                    <thead><tr><th scope="col">Source</th><th scope="col">Observed at (UTC)</th>
+                      <th scope="col">Date from source</th><th scope="col">Confidence</th></tr></thead>
+                    <tbody><tr><th scope="row">GitHub<small>github exposure · High</small></th><td>2026-12-11T07:39:13Z</td><td>—</td><td>Low<small>Search metadata supports the match; impact is unverified.</small></td></tr></tbody>
+                  </table>
+                </div>
                 
                 <pre style="margin-top:0.75rem;font-size:0.75rem;background:#0a0f1a;padding:0.75rem;border-radius:6px;overflow:auto;color:#94A3B8">{
-  "repo": "acmecorp/backend-api",
-  "file": "config/database.yml",
-  "url": "https://github.com/acmecorp/backend-api/blob/main/config/database.yml",
-  "is_private": false
+  &quot;repo&quot;: &quot;acmecorp/backend-api&quot;,
+  &quot;file&quot;: &quot;config/database.yml&quot;,
+  &quot;url&quot;: &quot;https://github.com/acmecorp/backend-api/blob/main/config/database.yml&quot;,
+  &quot;is_private&quot;: false
 }</pre>
               </div>
             </div>
@@ -385,17 +467,26 @@
               <div class="finding-header" onclick="toggleFinding(this)">
                 <div class="sev-pill" style="background:#F9731622;color:#F97316;border:1px solid #F9731655">high</div>
                 <div class="finding-title">Domain in config file: demo-org/infra-scripts</div>
-                <div class="finding-source">GitHub</div>
+                <div class="finding-source">GitHub<small>Confidence: Low</small></div>
                 <div class="finding-pts">+20pts</div>
                 <div class="chevron">▼</div>
               </div>
               <div class="finding-body">
-                Domain 'example.com' found in '.env.example' of repo 'demo-org/infra-scripts'. File may contain sensitive configuration.
+                Domain &#x27;example.com&#x27; found in &#x27;.env.example&#x27; of repo &#x27;demo-org/infra-scripts&#x27;. File may contain sensitive configuration.
+                
+                <div class="evidence">
+                  <table>
+                    <caption>Evidence</caption>
+                    <thead><tr><th scope="col">Source</th><th scope="col">Observed at (UTC)</th>
+                      <th scope="col">Date from source</th><th scope="col">Confidence</th></tr></thead>
+                    <tbody><tr><th scope="row">GitHub<small>github config exposure · High</small></th><td>2026-12-11T07:39:13Z</td><td>—</td><td>Low<small>Search metadata supports the match; impact is unverified.</small></td></tr></tbody>
+                  </table>
+                </div>
                 
                 <pre style="margin-top:0.75rem;font-size:0.75rem;background:#0a0f1a;padding:0.75rem;border-radius:6px;overflow:auto;color:#94A3B8">{
-  "repo": "demo-org/infra-scripts",
-  "file": ".env.example",
-  "url": "https://github.com/demo-org/infra-scripts/blob/main/.env.example"
+  &quot;repo&quot;: &quot;demo-org/infra-scripts&quot;,
+  &quot;file&quot;: &quot;.env.example&quot;,
+  &quot;url&quot;: &quot;https://github.com/demo-org/infra-scripts/blob/main/.env.example&quot;
 }</pre>
               </div>
             </div>
@@ -403,19 +494,28 @@
               <div class="finding-header" onclick="toggleFinding(this)">
                 <div class="sev-pill" style="background:#6B728022;color:#6B7280;border:1px solid #6B728055">info</div>
                 <div class="finding-title">4 Google dork queries generated</div>
-                <div class="finding-source">Google Dorks (manual)</div>
+                <div class="finding-source">Google Dorks (manual)<small>Confidence: Unknown</small></div>
                 <div class="finding-pts">+0pts</div>
                 <div class="chevron">▼</div>
               </div>
               <div class="finding-body">
                 These dork queries can reveal indexed sensitive files. Run them manually in Google or via Google Custom Search API.
-                <div style='margin-top:0.75rem'><div style='font-size:0.8rem;color:#94A3B8;margin-bottom:0.5rem'>Run these in Google:</div><div style="font-family:monospace;font-size:0.78rem;background:#0a0f1a;padding:0.4rem 0.7rem;border-radius:4px;margin-bottom:0.35rem;color:#38BDF8">site:example.com ext:env OR ext:cfg OR ext:conf -site:github.com</div><div style="font-family:monospace;font-size:0.78rem;background:#0a0f1a;padding:0.4rem 0.7rem;border-radius:4px;margin-bottom:0.35rem;color:#38BDF8">site:example.com inurl:admin OR inurl:login OR inurl:dashboard</div><div style="font-family:monospace;font-size:0.78rem;background:#0a0f1a;padding:0.4rem 0.7rem;border-radius:4px;margin-bottom:0.35rem;color:#38BDF8">site:example.com filetype:sql OR filetype:db</div><div style="font-family:monospace;font-size:0.78rem;background:#0a0f1a;padding:0.4rem 0.7rem;border-radius:4px;margin-bottom:0.35rem;color:#38BDF8">"@example.com" password OR credentials</div></div>
+                
+                <div class="evidence">
+                  <table>
+                    <caption>Evidence</caption>
+                    <thead><tr><th scope="col">Source</th><th scope="col">Observed at (UTC)</th>
+                      <th scope="col">Date from source</th><th scope="col">Confidence</th></tr></thead>
+                    <tbody><tr><th scope="row">Google Dorks (manual)<small>google dorks · Info</small></th><td>2026-12-11T07:39:13Z</td><td>—</td><td>Unknown<small>No confidence information available.</small></td></tr></tbody>
+                  </table>
+                </div>
+                <div style='margin-top:0.75rem'><div style='font-size:0.8rem;color:#94A3B8;margin-bottom:0.5rem'>Run these in Google:</div><div style="font-family:monospace;font-size:0.78rem;background:#0a0f1a;padding:0.4rem 0.7rem;border-radius:4px;margin-bottom:0.35rem;color:#38BDF8">site:example.com ext:env OR ext:cfg OR ext:conf -site:github.com</div><div style="font-family:monospace;font-size:0.78rem;background:#0a0f1a;padding:0.4rem 0.7rem;border-radius:4px;margin-bottom:0.35rem;color:#38BDF8">site:example.com inurl:admin OR inurl:login OR inurl:dashboard</div><div style="font-family:monospace;font-size:0.78rem;background:#0a0f1a;padding:0.4rem 0.7rem;border-radius:4px;margin-bottom:0.35rem;color:#38BDF8">site:example.com filetype:sql OR filetype:db</div><div style="font-family:monospace;font-size:0.78rem;background:#0a0f1a;padding:0.4rem 0.7rem;border-radius:4px;margin-bottom:0.35rem;color:#38BDF8">&quot;@example.com&quot; password OR credentials</div></div>
                 <pre style="margin-top:0.75rem;font-size:0.75rem;background:#0a0f1a;padding:0.75rem;border-radius:6px;overflow:auto;color:#94A3B8">{
-  "dorks": [
-    "site:example.com ext:env OR ext:cfg OR ext:conf -site:github.com",
-    "site:example.com inurl:admin OR inurl:login OR inurl:dashboard",
-    "site:example.com filetype:sql OR filetype:db",
-    "\"@example.com\" password OR credentials"
+  &quot;dorks&quot;: [
+    &quot;site:example.com ext:env OR ext:cfg OR ext:conf -site:github.com&quot;,
+    &quot;site:example.com inurl:admin OR inurl:login OR inurl:dashboard&quot;,
+    &quot;site:example.com filetype:sql OR filetype:db&quot;,
+    &quot;\&quot;@example.com\&quot; password OR credentials&quot;
   ]
 }</pre>
               </div>
@@ -424,22 +524,31 @@
               <div class="finding-header" onclick="toggleFinding(this)">
                 <div class="sev-pill" style="background:#F9731622;color:#F97316;border:1px solid #F9731655">high</div>
                 <div class="finding-title">47 email(s) indexed for example.com</div>
-                <div class="finding-source">Hunter.io</div>
+                <div class="finding-source">Hunter.io<small>Confidence: Medium</small></div>
                 <div class="finding-pts">+13pts</div>
                 <div class="chevron">▼</div>
               </div>
               <div class="finding-body">
-                Hunter.io has 47 publicly indexed emails for 'Example Corp'. Email pattern detected: {first}@example.com. This enables targeted phishing and social engineering.
+                Hunter.io has 47 publicly indexed emails for &#x27;Example Corp&#x27;. Email pattern detected: {first}@example.com. This enables targeted phishing and social engineering.
+                
+                <div class="evidence">
+                  <table>
+                    <caption>Evidence</caption>
+                    <thead><tr><th scope="col">Source</th><th scope="col">Observed at (UTC)</th>
+                      <th scope="col">Date from source</th><th scope="col">Confidence</th></tr></thead>
+                    <tbody><tr><th scope="row">Hunter.io<small>email exposure · High</small></th><td>2026-12-11T07:39:13Z</td><td>—</td><td>Medium<small>Public indexing reported by the provider.</small></td></tr></tbody>
+                  </table>
+                </div>
                 
                 <pre style="margin-top:0.75rem;font-size:0.75rem;background:#0a0f1a;padding:0.75rem;border-radius:6px;overflow:auto;color:#94A3B8">{
-  "domain": "example.com",
-  "organization": "Example Corp",
-  "pattern": "{first}",
-  "total": 47,
-  "sample_emails": [
-    "alice@example.com",
-    "bob@example.com",
-    "info@example.com"
+  &quot;domain&quot;: &quot;example.com&quot;,
+  &quot;organization&quot;: &quot;Example Corp&quot;,
+  &quot;pattern&quot;: &quot;{first}&quot;,
+  &quot;total&quot;: 47,
+  &quot;sample_emails&quot;: [
+    &quot;alice@example.com&quot;,
+    &quot;bob@example.com&quot;,
+    &quot;info@example.com&quot;
   ]
 }</pre>
               </div>
@@ -448,18 +557,27 @@
               <div class="finding-header" onclick="toggleFinding(this)">
                 <div class="sev-pill" style="background:#EAB30822;color:#EAB308;border:1px solid #EAB30855">medium</div>
                 <div class="finding-title">Employee exposed: alice@example.com</div>
-                <div class="finding-source">Hunter.io</div>
+                <div class="finding-source">Hunter.io<small>Confidence: High</small></div>
                 <div class="finding-pts">+8pts</div>
                 <div class="chevron">▼</div>
               </div>
               <div class="finding-body">
-                Employee 'alice@example.com' with role 'CTO' is publicly indexed. LinkedIn: linkedin.com/in/alice-example Confidence: 95%
+                Employee &#x27;alice@example.com&#x27; with role &#x27;CTO&#x27; is publicly indexed. LinkedIn: linkedin.com/in/alice-example Confidence: 95%
+                
+                <div class="evidence">
+                  <table>
+                    <caption>Evidence</caption>
+                    <thead><tr><th scope="col">Source</th><th scope="col">Observed at (UTC)</th>
+                      <th scope="col">Date from source</th><th scope="col">Confidence</th></tr></thead>
+                    <tbody><tr><th scope="row">Hunter.io<small>employee exposure · Medium</small></th><td>2026-12-11T07:39:13Z</td><td>—</td><td>High<small>Provider confidence: 95/100.</small></td></tr></tbody>
+                  </table>
+                </div>
                 
                 <pre style="margin-top:0.75rem;font-size:0.75rem;background:#0a0f1a;padding:0.75rem;border-radius:6px;overflow:auto;color:#94A3B8">{
-  "email": "alice@example.com",
-  "position": "CTO",
-  "linkedin": "linkedin.com/in/alice-example",
-  "confidence": 95
+  &quot;email&quot;: &quot;alice@example.com&quot;,
+  &quot;position&quot;: &quot;CTO&quot;,
+  &quot;linkedin&quot;: &quot;linkedin.com/in/alice-example&quot;,
+  &quot;confidence&quot;: 95
 }</pre>
               </div>
             </div>
@@ -492,16 +610,16 @@
               <div class="remed-text">Audit public GitHub repos for secrets. Use git-secrets or truffleHog. Rotate any exposed tokens or API keys immediately.</div>
             </div>
             <div class="remed" style="border-color:#EAB308">
-              <div class="remed-title" style="color:#EAB308">subdomain exposure</div>
-              <div class="remed-text">Audit all subdomains. Remove unused ones to reduce attack surface. Check for subdomain takeover vulnerabilities.</div>
+              <div class="remed-title" style="color:#EAB308">email exposure</div>
+              <div class="remed-text">Use email aliases for public-facing addresses. Train employees on phishing awareness.</div>
             </div>
             <div class="remed" style="border-color:#EAB308">
               <div class="remed-title" style="color:#EAB308">employee exposure</div>
               <div class="remed-text">Reduce public employee information. Use role-based email aliases. Implement phishing simulation training.</div>
             </div>
             <div class="remed" style="border-color:#EAB308">
-              <div class="remed-title" style="color:#EAB308">email exposure</div>
-              <div class="remed-text">Use email aliases for public-facing addresses. Train employees on phishing awareness.</div>
+              <div class="remed-title" style="color:#EAB308">subdomain exposure</div>
+              <div class="remed-text">Audit all subdomains. Remove unused ones to reduce attack surface. Check for subdomain takeover vulnerabilities.</div>
             </div>
   </div>
 

@@ -4,7 +4,7 @@
     "domain": "example.com",
     "name": "Demo User"
   },
-  "scan_timestamp": "2026-12-11T07:32:05.285477Z",
+  "scan_timestamp": "2026-12-11T07:39:13Z",
   "findings": [
     {
       "type": "breach",
@@ -14,7 +14,37 @@
       "description": "Account found in 'LinkedIn' breach (2016-05-17). Exposed data: Email addresses, Passwords. Password likely compromised.",
       "collector": "breach",
       "points": 42.0,
-      "timestamp": "2016-05-17"
+      "timestamp": "2016-05-17",
+      "finding_id": "d915acecc1fbb6f21acec1ca92f2d6e25e0096510b4bf524f3d1467b73bd3335",
+      "types": [
+        "breach",
+        "credential_leak"
+      ],
+      "sources": [
+        "DeHashed",
+        "HaveIBeenPwned"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "source": "HaveIBeenPwned",
+          "type": "breach",
+          "severity": "critical",
+          "observed_at": "2026-12-11T07:39:13Z",
+          "source_date": "2016-05-17",
+          "confidence": "high",
+          "confidence_reason": "Provider marks the breach as verified."
+        },
+        {
+          "source": "DeHashed",
+          "type": "credential_leak",
+          "severity": "critical",
+          "observed_at": "2026-12-11T07:39:13Z",
+          "source_date": null,
+          "confidence": "low",
+          "confidence_reason": "Indexed record without independent verification."
+        }
+      ]
     },
     {
       "type": "breach",
@@ -24,7 +54,26 @@
       "description": "Account found in 'Adobe' breach (2013-10-04). Exposed data: Email addresses, Password hints, Usernames.",
       "collector": "breach",
       "points": 42.0,
-      "timestamp": "2013-10-04"
+      "timestamp": "2013-10-04",
+      "finding_id": "7b44e6ee520504d0a0a568883eefc4ffcc5aa832c2939a57a2baafd06bc197d8",
+      "types": [
+        "breach"
+      ],
+      "sources": [
+        "HaveIBeenPwned"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "source": "HaveIBeenPwned",
+          "type": "breach",
+          "severity": "critical",
+          "observed_at": "2026-12-11T07:39:13Z",
+          "source_date": "2013-10-04",
+          "confidence": "high",
+          "confidence_reason": "Provider marks the breach as verified."
+        }
+      ]
     },
     {
       "type": "credential_leak",
@@ -33,7 +82,26 @@
       "title": "Credential leak: combo_list_2022",
       "description": "Record found in 'combo_list_2022'. Password exposed. Username: demo_user",
       "collector": "breach",
-      "points": 45.0
+      "points": 45.0,
+      "finding_id": "a0dfbdf7e62cbb8b2dc8b6d6ca4817e00617bb52fdb770ad20217c48d81cb402",
+      "types": [
+        "credential_leak"
+      ],
+      "sources": [
+        "DeHashed"
+      ],
+      "confidence": "low",
+      "evidence": [
+        {
+          "source": "DeHashed",
+          "type": "credential_leak",
+          "severity": "critical",
+          "observed_at": "2026-12-11T07:39:13Z",
+          "source_date": null,
+          "confidence": "low",
+          "confidence_reason": "Indexed record without independent verification."
+        }
+      ]
     },
     {
       "type": "exposed_service",
@@ -42,7 +110,26 @@
       "title": "Open port 3306/tcp — MySQL",
       "description": "Service 'MySQL 8.0.27' exposed on 203.0.113.42:3306. Database exposed to public internet.",
       "collector": "network",
-      "points": 30.0
+      "points": 30.0,
+      "finding_id": "f1850fcfccb73cbd6e0fdb87e2afee08f3050e0b3bbf50e2dd97de52f75a1022",
+      "types": [
+        "exposed_service"
+      ],
+      "sources": [
+        "Shodan"
+      ],
+      "confidence": "medium",
+      "evidence": [
+        {
+          "source": "Shodan",
+          "type": "exposed_service",
+          "severity": "critical",
+          "observed_at": "2026-12-11T07:39:13Z",
+          "source_date": null,
+          "confidence": "medium",
+          "confidence_reason": "Observation reported by the provider."
+        }
+      ]
     },
     {
       "type": "cve",
@@ -51,7 +138,26 @@
       "title": "CVE: CVE-2021-44228 on port 8080",
       "description": "Log4Shell vulnerability detected on exposed service. CVSS: 10.0",
       "collector": "network",
-      "points": 39.0
+      "points": 39.0,
+      "finding_id": "1abec3cac4b45141977dd439931bf5e0a642e3f02e04e91d1c96a71732be4549",
+      "types": [
+        "cve"
+      ],
+      "sources": [
+        "Shodan"
+      ],
+      "confidence": "low",
+      "evidence": [
+        {
+          "source": "Shodan",
+          "type": "cve",
+          "severity": "critical",
+          "observed_at": "2026-12-11T07:39:13Z",
+          "source_date": null,
+          "confidence": "low",
+          "confidence_reason": "Provider reports a CVE without a verification flag."
+        }
+      ]
     },
     {
       "type": "exposed_service",
@@ -60,16 +166,26 @@
       "title": "Open port 22/tcp — SSH",
       "description": "SSH service exposed on 203.0.113.42:22. OpenSSH 7.4.",
       "collector": "network",
-      "points": 18.0
-    },
-    {
-      "type": "subdomain_exposure",
-      "source": "crt.sh",
-      "severity": "info",
-      "title": "14 subdomain(s) found via CT logs",
-      "description": "Certificate Transparency logs reveal 14 subdomains. Sample: api.example.com, staging.example.com, dev.example.com, admin.example.com, mail.example.com ...",
-      "collector": "network",
-      "points": 0.5
+      "points": 18.0,
+      "finding_id": "e313287d6b465e807d7358760f3f0f426f0328cfa53300d454b9d9567c6dd156",
+      "types": [
+        "exposed_service"
+      ],
+      "sources": [
+        "Shodan"
+      ],
+      "confidence": "medium",
+      "evidence": [
+        {
+          "source": "Shodan",
+          "type": "exposed_service",
+          "severity": "high",
+          "observed_at": "2026-12-11T07:39:13Z",
+          "source_date": null,
+          "confidence": "medium",
+          "confidence_reason": "Observation reported by the provider."
+        }
+      ]
     },
     {
       "type": "github_exposure",
@@ -78,7 +194,26 @@
       "title": "Email in GitHub: acmecorp/backend-api",
       "description": "Email found in 'acmecorp/backend-api' at path 'config/database.yml'. Possible secrets: API Key.",
       "collector": "social",
-      "points": 21.6
+      "points": 21.6,
+      "finding_id": "e45eb1a955b8a485903c0f3e98379b5ab0e22836260e2617854354e7aee335a1",
+      "types": [
+        "github_exposure"
+      ],
+      "sources": [
+        "GitHub"
+      ],
+      "confidence": "low",
+      "evidence": [
+        {
+          "source": "GitHub",
+          "type": "github_exposure",
+          "severity": "high",
+          "observed_at": "2026-12-11T07:39:13Z",
+          "source_date": null,
+          "confidence": "low",
+          "confidence_reason": "Search metadata supports the match; impact is unverified."
+        }
+      ]
     },
     {
       "type": "github_config_exposure",
@@ -87,16 +222,26 @@
       "title": "Domain in config file: demo-org/infra-scripts",
       "description": "Domain 'example.com' found in '.env.example' of repo 'demo-org/infra-scripts'. File may contain sensitive configuration.",
       "collector": "social",
-      "points": 19.8
-    },
-    {
-      "type": "google_dorks",
-      "source": "Google Dorks (manual)",
-      "severity": "info",
-      "title": "4 Google dork queries generated",
-      "description": "These dork queries can reveal indexed sensitive files. Run them manually in Google or via Google Custom Search API.",
-      "collector": "social",
-      "points": 0.2
+      "points": 19.8,
+      "finding_id": "b94757f2c4292306de8071de95fa16e4e09441e887b2e78450e8dc79117dd587",
+      "types": [
+        "github_config_exposure"
+      ],
+      "sources": [
+        "GitHub"
+      ],
+      "confidence": "low",
+      "evidence": [
+        {
+          "source": "GitHub",
+          "type": "github_config_exposure",
+          "severity": "high",
+          "observed_at": "2026-12-11T07:39:13Z",
+          "source_date": null,
+          "confidence": "low",
+          "confidence_reason": "Search metadata supports the match; impact is unverified."
+        }
+      ]
     },
     {
       "type": "email_exposure",
@@ -105,7 +250,26 @@
       "title": "47 email(s) indexed for example.com",
       "description": "Hunter.io has 47 publicly indexed emails for 'Example Corp'. Email pattern detected: {first}@example.com. This enables targeted phishing and social engineering.",
       "collector": "identity",
-      "points": 12.6
+      "points": 12.6,
+      "finding_id": "94ceb362cc4b0526b55ee794c6b17241006fb491c3446a4163d14ea9add7e095",
+      "types": [
+        "email_exposure"
+      ],
+      "sources": [
+        "Hunter.io"
+      ],
+      "confidence": "medium",
+      "evidence": [
+        {
+          "source": "Hunter.io",
+          "type": "email_exposure",
+          "severity": "high",
+          "observed_at": "2026-12-11T07:39:13Z",
+          "source_date": null,
+          "confidence": "medium",
+          "confidence_reason": "Public indexing reported by the provider."
+        }
+      ]
     },
     {
       "type": "employee_exposure",
@@ -114,7 +278,82 @@
       "title": "Employee exposed: alice@example.com",
       "description": "Employee 'alice@example.com' with role 'CTO' is publicly indexed. LinkedIn: linkedin.com/in/alice-example Confidence: 95%",
       "collector": "identity",
-      "points": 8.0
+      "points": 8.0,
+      "finding_id": "0ab6ae4e2fa6beb3f8300cdb25920bf1b68a8234eeed7808b71cd7f95ac72110",
+      "types": [
+        "employee_exposure"
+      ],
+      "sources": [
+        "Hunter.io"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "source": "Hunter.io",
+          "type": "employee_exposure",
+          "severity": "medium",
+          "observed_at": "2026-12-11T07:39:13Z",
+          "source_date": null,
+          "confidence": "high",
+          "confidence_reason": "Provider confidence: 95/100."
+        }
+      ]
+    },
+    {
+      "type": "subdomain_exposure",
+      "source": "crt.sh",
+      "severity": "info",
+      "title": "14 subdomain(s) found via CT logs",
+      "description": "Certificate Transparency logs reveal 14 subdomains. Sample: api.example.com, staging.example.com, dev.example.com, admin.example.com, mail.example.com ...",
+      "collector": "network",
+      "points": 0.5,
+      "finding_id": "6214b1bcea5e278c33360b6c9b05da047504b3ca78129d367b8841112450763a",
+      "types": [
+        "subdomain_exposure"
+      ],
+      "sources": [
+        "crt.sh"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "source": "crt.sh",
+          "type": "subdomain_exposure",
+          "severity": "info",
+          "observed_at": "2026-12-11T07:39:13Z",
+          "source_date": null,
+          "confidence": "high",
+          "confidence_reason": "Names observed in published certificate records."
+        }
+      ]
+    },
+    {
+      "type": "google_dorks",
+      "source": "Google Dorks (manual)",
+      "severity": "info",
+      "title": "4 Google dork queries generated",
+      "description": "These dork queries can reveal indexed sensitive files. Run them manually in Google or via Google Custom Search API.",
+      "collector": "social",
+      "points": 0.2,
+      "finding_id": "46e5e8fc07a8a1f38e889e9c7259c476567e19f1b0183b785125dae9af20a582",
+      "types": [
+        "google_dorks"
+      ],
+      "sources": [
+        "Google Dorks (manual)"
+      ],
+      "confidence": "unknown",
+      "evidence": [
+        {
+          "source": "Google Dorks (manual)",
+          "type": "google_dorks",
+          "severity": "info",
+          "observed_at": "2026-12-11T07:39:13Z",
+          "source_date": null,
+          "confidence": "unknown",
+          "confidence_reason": "No confidence information available."
+        }
+      ]
     }
   ],
   "findings_count": 12,
@@ -126,24 +365,10 @@
     "info": 2
   },
   "collector_meta": {
-    "breach": {
-      "email": "demo@example.com",
-      "total_breaches": 3
-    },
-    "network": {
-      "domain": "example.com",
-      "total": 4
-    },
-    "social": {
-      "email": "demo@example.com",
-      "domain": "example.com",
-      "total": 3
-    },
-    "identity": {
-      "domain": "example.com",
-      "email": "demo@example.com",
-      "total": 2
-    }
+    "breach": {},
+    "network": {},
+    "social": {},
+    "identity": {}
   },
   "coverage": {
     "mode": "demo",
@@ -164,7 +389,7 @@
         "collector": "breach",
         "status": "checked",
         "reason": null,
-        "findings_count": 1
+        "findings_count": 2
       },
       "shodan": {
         "name": "Shodan",
@@ -220,7 +445,37 @@
       "description": "Account found in 'LinkedIn' breach (2016-05-17). Exposed data: Email addresses, Passwords. Password likely compromised.",
       "collector": "breach",
       "points": 42.0,
-      "timestamp": "2016-05-17"
+      "timestamp": "2016-05-17",
+      "finding_id": "d915acecc1fbb6f21acec1ca92f2d6e25e0096510b4bf524f3d1467b73bd3335",
+      "types": [
+        "breach",
+        "credential_leak"
+      ],
+      "sources": [
+        "DeHashed",
+        "HaveIBeenPwned"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "source": "HaveIBeenPwned",
+          "type": "breach",
+          "severity": "critical",
+          "observed_at": "2026-12-11T07:39:13Z",
+          "source_date": "2016-05-17",
+          "confidence": "high",
+          "confidence_reason": "Provider marks the breach as verified."
+        },
+        {
+          "source": "DeHashed",
+          "type": "credential_leak",
+          "severity": "critical",
+          "observed_at": "2026-12-11T07:39:13Z",
+          "source_date": null,
+          "confidence": "low",
+          "confidence_reason": "Indexed record without independent verification."
+        }
+      ]
     },
     {
       "type": "breach",
@@ -230,7 +485,26 @@
       "description": "Account found in 'Adobe' breach (2013-10-04). Exposed data: Email addresses, Password hints, Usernames.",
       "collector": "breach",
       "points": 42.0,
-      "timestamp": "2013-10-04"
+      "timestamp": "2013-10-04",
+      "finding_id": "7b44e6ee520504d0a0a568883eefc4ffcc5aa832c2939a57a2baafd06bc197d8",
+      "types": [
+        "breach"
+      ],
+      "sources": [
+        "HaveIBeenPwned"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "source": "HaveIBeenPwned",
+          "type": "breach",
+          "severity": "critical",
+          "observed_at": "2026-12-11T07:39:13Z",
+          "source_date": "2013-10-04",
+          "confidence": "high",
+          "confidence_reason": "Provider marks the breach as verified."
+        }
+      ]
     },
     {
       "type": "credential_leak",
@@ -239,7 +513,26 @@
       "title": "Credential leak: combo_list_2022",
       "description": "Record found in 'combo_list_2022'. Password exposed. Username: demo_user",
       "collector": "breach",
-      "points": 45.0
+      "points": 45.0,
+      "finding_id": "a0dfbdf7e62cbb8b2dc8b6d6ca4817e00617bb52fdb770ad20217c48d81cb402",
+      "types": [
+        "credential_leak"
+      ],
+      "sources": [
+        "DeHashed"
+      ],
+      "confidence": "low",
+      "evidence": [
+        {
+          "source": "DeHashed",
+          "type": "credential_leak",
+          "severity": "critical",
+          "observed_at": "2026-12-11T07:39:13Z",
+          "source_date": null,
+          "confidence": "low",
+          "confidence_reason": "Indexed record without independent verification."
+        }
+      ]
     },
     {
       "type": "exposed_service",
@@ -248,7 +541,26 @@
       "title": "Open port 3306/tcp — MySQL",
       "description": "Service 'MySQL 8.0.27' exposed on 203.0.113.42:3306. Database exposed to public internet.",
       "collector": "network",
-      "points": 30.0
+      "points": 30.0,
+      "finding_id": "f1850fcfccb73cbd6e0fdb87e2afee08f3050e0b3bbf50e2dd97de52f75a1022",
+      "types": [
+        "exposed_service"
+      ],
+      "sources": [
+        "Shodan"
+      ],
+      "confidence": "medium",
+      "evidence": [
+        {
+          "source": "Shodan",
+          "type": "exposed_service",
+          "severity": "critical",
+          "observed_at": "2026-12-11T07:39:13Z",
+          "source_date": null,
+          "confidence": "medium",
+          "confidence_reason": "Observation reported by the provider."
+        }
+      ]
     },
     {
       "type": "cve",
@@ -257,7 +569,26 @@
       "title": "CVE: CVE-2021-44228 on port 8080",
       "description": "Log4Shell vulnerability detected on exposed service. CVSS: 10.0",
       "collector": "network",
-      "points": 39.0
+      "points": 39.0,
+      "finding_id": "1abec3cac4b45141977dd439931bf5e0a642e3f02e04e91d1c96a71732be4549",
+      "types": [
+        "cve"
+      ],
+      "sources": [
+        "Shodan"
+      ],
+      "confidence": "low",
+      "evidence": [
+        {
+          "source": "Shodan",
+          "type": "cve",
+          "severity": "critical",
+          "observed_at": "2026-12-11T07:39:13Z",
+          "source_date": null,
+          "confidence": "low",
+          "confidence_reason": "Provider reports a CVE without a verification flag."
+        }
+      ]
     },
     {
       "type": "exposed_service",
@@ -266,7 +597,26 @@
       "title": "Open port 22/tcp — SSH",
       "description": "SSH service exposed on 203.0.113.42:22. OpenSSH 7.4.",
       "collector": "network",
-      "points": 18.0
+      "points": 18.0,
+      "finding_id": "e313287d6b465e807d7358760f3f0f426f0328cfa53300d454b9d9567c6dd156",
+      "types": [
+        "exposed_service"
+      ],
+      "sources": [
+        "Shodan"
+      ],
+      "confidence": "medium",
+      "evidence": [
+        {
+          "source": "Shodan",
+          "type": "exposed_service",
+          "severity": "high",
+          "observed_at": "2026-12-11T07:39:13Z",
+          "source_date": null,
+          "confidence": "medium",
+          "confidence_reason": "Observation reported by the provider."
+        }
+      ]
     },
     {
       "type": "subdomain_exposure",
@@ -275,7 +625,26 @@
       "title": "14 subdomain(s) found via CT logs",
       "description": "Certificate Transparency logs reveal 14 subdomains. Sample: api.example.com, staging.example.com, dev.example.com, admin.example.com, mail.example.com ...",
       "collector": "network",
-      "points": 0.5
+      "points": 0.5,
+      "finding_id": "6214b1bcea5e278c33360b6c9b05da047504b3ca78129d367b8841112450763a",
+      "types": [
+        "subdomain_exposure"
+      ],
+      "sources": [
+        "crt.sh"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "source": "crt.sh",
+          "type": "subdomain_exposure",
+          "severity": "info",
+          "observed_at": "2026-12-11T07:39:13Z",
+          "source_date": null,
+          "confidence": "high",
+          "confidence_reason": "Names observed in published certificate records."
+        }
+      ]
     },
     {
       "type": "github_exposure",
@@ -284,7 +653,26 @@
       "title": "Email in GitHub: acmecorp/backend-api",
       "description": "Email found in 'acmecorp/backend-api' at path 'config/database.yml'. Possible secrets: API Key.",
       "collector": "social",
-      "points": 21.6
+      "points": 21.6,
+      "finding_id": "e45eb1a955b8a485903c0f3e98379b5ab0e22836260e2617854354e7aee335a1",
+      "types": [
+        "github_exposure"
+      ],
+      "sources": [
+        "GitHub"
+      ],
+      "confidence": "low",
+      "evidence": [
+        {
+          "source": "GitHub",
+          "type": "github_exposure",
+          "severity": "high",
+          "observed_at": "2026-12-11T07:39:13Z",
+          "source_date": null,
+          "confidence": "low",
+          "confidence_reason": "Search metadata supports the match; impact is unverified."
+        }
+      ]
     },
     {
       "type": "github_config_exposure",
@@ -293,7 +681,26 @@
       "title": "Domain in config file: demo-org/infra-scripts",
       "description": "Domain 'example.com' found in '.env.example' of repo 'demo-org/infra-scripts'. File may contain sensitive configuration.",
       "collector": "social",
-      "points": 19.8
+      "points": 19.8,
+      "finding_id": "b94757f2c4292306de8071de95fa16e4e09441e887b2e78450e8dc79117dd587",
+      "types": [
+        "github_config_exposure"
+      ],
+      "sources": [
+        "GitHub"
+      ],
+      "confidence": "low",
+      "evidence": [
+        {
+          "source": "GitHub",
+          "type": "github_config_exposure",
+          "severity": "high",
+          "observed_at": "2026-12-11T07:39:13Z",
+          "source_date": null,
+          "confidence": "low",
+          "confidence_reason": "Search metadata supports the match; impact is unverified."
+        }
+      ]
     },
     {
       "type": "google_dorks",
@@ -302,7 +709,26 @@
       "title": "4 Google dork queries generated",
       "description": "These dork queries can reveal indexed sensitive files. Run them manually in Google or via Google Custom Search API.",
       "collector": "social",
-      "points": 0.2
+      "points": 0.2,
+      "finding_id": "46e5e8fc07a8a1f38e889e9c7259c476567e19f1b0183b785125dae9af20a582",
+      "types": [
+        "google_dorks"
+      ],
+      "sources": [
+        "Google Dorks (manual)"
+      ],
+      "confidence": "unknown",
+      "evidence": [
+        {
+          "source": "Google Dorks (manual)",
+          "type": "google_dorks",
+          "severity": "info",
+          "observed_at": "2026-12-11T07:39:13Z",
+          "source_date": null,
+          "confidence": "unknown",
+          "confidence_reason": "No confidence information available."
+        }
+      ]
     },
     {
       "type": "email_exposure",
@@ -311,7 +737,26 @@
       "title": "47 email(s) indexed for example.com",
       "description": "Hunter.io has 47 publicly indexed emails for 'Example Corp'. Email pattern detected: {first}@example.com. This enables targeted phishing and social engineering.",
       "collector": "identity",
-      "points": 12.6
+      "points": 12.6,
+      "finding_id": "94ceb362cc4b0526b55ee794c6b17241006fb491c3446a4163d14ea9add7e095",
+      "types": [
+        "email_exposure"
+      ],
+      "sources": [
+        "Hunter.io"
+      ],
+      "confidence": "medium",
+      "evidence": [
+        {
+          "source": "Hunter.io",
+          "type": "email_exposure",
+          "severity": "high",
+          "observed_at": "2026-12-11T07:39:13Z",
+          "source_date": null,
+          "confidence": "medium",
+          "confidence_reason": "Public indexing reported by the provider."
+        }
+      ]
     },
     {
       "type": "employee_exposure",
@@ -320,7 +765,26 @@
       "title": "Employee exposed: alice@example.com",
       "description": "Employee 'alice@example.com' with role 'CTO' is publicly indexed. LinkedIn: linkedin.com/in/alice-example Confidence: 95%",
       "collector": "identity",
-      "points": 8.0
+      "points": 8.0,
+      "finding_id": "0ab6ae4e2fa6beb3f8300cdb25920bf1b68a8234eeed7808b71cd7f95ac72110",
+      "types": [
+        "employee_exposure"
+      ],
+      "sources": [
+        "Hunter.io"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "source": "Hunter.io",
+          "type": "employee_exposure",
+          "severity": "medium",
+          "observed_at": "2026-12-11T07:39:13Z",
+          "source_date": null,
+          "confidence": "high",
+          "confidence_reason": "Provider confidence: 95/100."
+        }
+      ]
     }
   ],
   "remediations": [
@@ -356,8 +820,8 @@
     },
     {
       "severity": "medium",
-      "type": "subdomain_exposure",
-      "advice": "Audit all subdomains. Remove unused ones to reduce attack surface. Check for subdomain takeover vulnerabilities."
+      "type": "email_exposure",
+      "advice": "Use email aliases for public-facing addresses. Train employees on phishing awareness."
     },
     {
       "severity": "medium",
@@ -366,8 +830,8 @@
     },
     {
       "severity": "medium",
-      "type": "email_exposure",
-      "advice": "Use email aliases for public-facing addresses. Train employees on phishing awareness."
+      "type": "subdomain_exposure",
+      "advice": "Audit all subdomains. Remove unused ones to reduce attack surface. Check for subdomain takeover vulnerabilities."
     }
   ]
 }

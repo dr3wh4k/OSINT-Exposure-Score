@@ -114,7 +114,9 @@ class ScoringEngine:
 
     def _remediations(self, findings: list) -> list:
         """Generate actionable remediation steps based on finding types."""
-        types_found = {f.get("type") for f in findings}
+        types_found = {
+            kind for finding in findings for kind in finding.get("types", [finding.get("type")])
+        }
         remediations = []
 
         REMED = {
@@ -171,5 +173,5 @@ class ScoringEngine:
                 added.add(t)
 
         sev_order = {"critical": 0, "high": 1, "medium": 2, "low": 3}
-        remediations.sort(key=lambda r: sev_order.get(r["severity"], 4))
+        remediations.sort(key=lambda r: (sev_order.get(r["severity"], 4), r["type"]))
         return remediations

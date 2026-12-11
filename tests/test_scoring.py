@@ -1,6 +1,5 @@
 """Tests for the scoring engine."""
 
-import pytest
 from osint_score.scoring.engine import ScoringEngine
 from osint_score.aggregator import Aggregator
 

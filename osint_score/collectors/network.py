@@ -116,6 +116,7 @@ class NetworkCollector(BaseCollector):
                                 "vulns": list(vulns.keys()) if vulns else [],
                                 "transport": transport,
                             },
+                            timestamp=svc.get("timestamp"),
                         )
                     )
 
@@ -131,7 +132,11 @@ class NetworkCollector(BaseCollector):
                                     f"{cve_info.get('summary', 'No summary')} "
                                     f"CVSS: {cvss}"
                                 ),
-                                raw={"cve": cve_id, "cvss": cvss, "port": port},
+                                raw={
+                                    "cve": cve_id, "cvss": cvss, "ip": ip, "port": port,
+                                    "transport": transport, "verified": cve_info.get("verified"),
+                                },
+                                timestamp=svc.get("timestamp"),
                             )
                         )
 

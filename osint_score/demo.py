@@ -3,9 +3,8 @@ Demo module — returns realistic mock findings so anyone can
 run `osint-score --demo` without any API keys.
 """
 
-from datetime import datetime
-
-from .coverage import source_result, summarize_coverage
+from .aggregator import Aggregator
+from .coverage import SOURCES, source_result
 
 
 def get_demo_results() -> dict:
@@ -185,41 +184,29 @@ def get_demo_results() -> dict:
         },
     ]
 
-    severity_counts = {"critical": 0, "high": 0, "medium": 0, "low": 0, "info": 0}
-    for f in findings:
-        sev = f.get("severity", "info")
-        severity_counts[sev] = severity_counts.get(sev, 0) + 1
+    findings.append({
+        "type": "credential_leak",
+        "source": "DeHashed",
+        "severity": "critical",
+        "title": "Credential leak: LinkedIn",
+        "description": "A simulated dump entry corroborates the LinkedIn breach observation.",
+        "collector": "breach",
+        "raw": {"database": "LinkedIn", "account": "demo@example.com", "has_password": True},
+    })
+    target = {"email": "demo@example.com", "domain": "example.com", "name": "Demo User"}
+    collectors = {
+        category: {"findings": [], "sources": {}} for _, category in SOURCES.values()
+    }
+    for finding in findings:
+        collectors[finding["collector"]]["findings"].append(finding)
 
-    aggregated = {
-        "target": {
-            "email": "demo@example.com",
-            "domain": "example.com",
-            "name": "Demo User",
-        },
-        "scan_timestamp": datetime.utcnow().isoformat() + "Z",
-        "findings": findings,
-        "findings_count": len(findings),
-        "severity_counts": severity_counts,
-        "collector_meta": {
-            "breach": {"email": "demo@example.com", "total_breaches": 3},
-            "network": {"domain": "example.com", "total": 4},
-            "social": {"email": "demo@example.com", "domain": "example.com", "total": 3},
-            "identity": {"domain": "example.com", "email": "demo@example.com", "total": 2},
-        },
-    }
+    for source_id, (name, category) in SOURCES.items():
+        if source_id == "google_manual":
+            result = source_result("manual", "queries_generated")
+        else:
+            label = "HaveIBeenPwned" if source_id == "hibp" else name
+            count = sum(finding["source"] == label for finding in findings)
+            result = source_result("checked", count=count)
+        collectors[category]["sources"][source_id] = result
 
-    source_names = {
-        "hibp": "HaveIBeenPwned",
-        "dehashed": "DeHashed",
-        "shodan": "Shodan",
-        "crtsh": "crt.sh",
-        "github": "GitHub",
-        "hunter": "Hunter.io",
-    }
-    sources = {
-        source_id: source_result("checked", count=sum(f["source"] == name for f in findings))
-        for source_id, name in source_names.items()
-    }
-    sources["google_manual"] = source_result("manual", "queries_generated")
-    aggregated["coverage"] = summarize_coverage(sources, set(aggregated["collector_meta"]), mode="demo")
-    return aggregated
+    return Aggregator().aggregate(collectors, target, selected_collectors=set(collectors), mode="demo")

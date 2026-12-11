@@ -195,6 +195,16 @@ GITHUB_TOKEN=          # github.com/settings/tokens — gratis
 
 ---
 
+## Deduplicación y evidencia
+
+Las observaciones de un mismo hallazgo se agrupan antes de calcular el score. Las claves usan el activo y el evento. Por ejemplo, GitHub combina resultados del mismo repositorio y ruta, un CVE se identifica por IP, puerto, protocolo e identificador, y una brecha puede combinarse entre proveedores cuando coinciden la cuenta y el nombre del incidente. Si faltan identificadores, solo se agrupan observaciones idénticas de la misma fuente.
+
+Cada grupo puntúa una vez. Se toma la observación de mayor severidad y, si hay empate, la de mayor confianza. El HTML muestra la evidencia en el detalle del hallazgo. El JSON conserva un `finding_id`, las `sources`, la `confidence` del grupo y un registro de `evidence` por observación.
+
+- `observed_at` registra cuándo se observó el hallazgo en la ejecución, en UTC. `source_date` conserva la fecha del proveedor cuando está disponible y es `null` cuando se desconoce.
+- La confianza expresa el respaldo de la evidencia al hallazgo. Usa señales de verificación del proveedor cuando existen y se mantiene separada de la severidad. La confianza global es la mayor de las observaciones y cada fuente conserva su nivel y motivo.
+- La demo incluye una brecha simulada con dos fuentes y una sola contribución al score.
+
 ## Reporte HTML
 
 El reporte generado es un fichero `.html` autocontenido (sin dependencias externas):
@@ -223,7 +233,8 @@ osint-exposure-score/
 │   ├── reporters/
 │   │   ├── html_report.py  # Reporte HTML interactivo
 │   │   └── json_report.py  # Output para pipelines
-│   ├── aggregator.py       # Deduplicación y normalización
+│   ├── aggregator.py       # Normalización y resumen
+│   ├── evidence.py         # Identidad del hallazgo y evidencia por fuente
 │   ├── demo.py             # Datos mock para --demo
 │   └── cli.py              # Punto de entrada
 └── tests/

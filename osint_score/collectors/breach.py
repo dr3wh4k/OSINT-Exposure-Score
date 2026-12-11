@@ -122,6 +122,10 @@ class BreachCollector(BaseCollector):
 
                 for entry in entries:
                     has_password = bool(entry.get("password") or entry.get("hashed_password"))
+                    entry_email = entry.get("email")
+                    matching_email = (
+                        isinstance(entry_email, str) and entry_email.strip().casefold() == email.casefold()
+                    )
                     findings.append(
                         self._finding(
                             type_="credential_leak",
@@ -135,6 +139,8 @@ class BreachCollector(BaseCollector):
                             ),
                             raw={
                                 "database": entry.get("database_name"),
+                                "record_id": entry.get("id"),
+                                "account": email if matching_email else None,
                                 "username": entry.get("username"),
                                 "has_password": has_password,
                                 "ip_address": entry.get("ip_address"),
