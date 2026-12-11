@@ -2,7 +2,7 @@
   <img src="assets/osint-icon.png" alt="Radar y barras de exposición" width="112" height="112">
   <h1>OSINT Exposure Score</h1>
   <p>Evalúa la exposición externa de una cuenta o un dominio autorizado a partir de fuentes abiertas.</p>
-  <p><a href="#prueba-la-demo">Probar la demo</a> · <a href="osint_demo_report.html">Informe HTML</a> · <a href="osint_demo_report.json">Salida JSON</a></p>
+  <p><a href="#prueba-la-demo">Probar la demo</a> · <a href="osint_demo_report.html">Informe HTML</a> · <a href="osint_demo_report.json">Salida JSON</a> · <a href="docs/caso-de-estudio.md">Caso de estudio</a></p>
 </div>
 
 **OSINT Exposure Score** es una herramienta de línea de comandos en Python para revisiones de exposición e inteligencia defensiva. Agrupa hallazgos duplicados, conserva la evidencia de cada fuente y genera un informe con acciones de remediación. El resultado combina un **score de exposición observada**, la **cobertura del análisis** y la **confianza de la evidencia**.
@@ -19,6 +19,10 @@ osint-score --demo --format both --output demo
 ```
 
 Abre `demo.html` en el navegador o consulta `demo.json`. La demo devuelve **73/100** con **12 hallazgos únicos** y **6 de 6 fuentes automatizadas simuladas**. En el hallazgo de LinkedIn aparecen observaciones de Have I Been Pwned y DeHashed, con una sola contribución al score.
+
+## Caso de estudio para el portfolio
+
+Una revisión de exposición simulada muestra cómo priorizar una cuenta de servicio, descartar una coincidencia de GitHub y comunicar la falta de cobertura de Hunter.io. Incluye una reproducción local con informes antes y después de la validación. [Leer el caso de estudio](docs/caso-de-estudio.md).
 
 ## Analiza un objetivo autorizado
 
@@ -82,7 +86,7 @@ Para añadir una fuente, consulta el contrato de [`BaseCollector`](osint_score/c
 
 ## Próximos pasos
 
-El proyecto contempla un caso de estudio reproducible, exportación a PDF, avisos por webhook, monitorización de activos autorizados, una imagen Docker y la evaluación de nuevas fuentes.
+El proyecto contempla exportación a PDF, avisos por webhook, monitorización de activos autorizados, una imagen Docker y la evaluación de nuevas fuentes.
 
 ## Uso autorizado y licencia
 
