@@ -47,8 +47,8 @@ La mayoría de herramientas OSINT solo **recolectan datos**. Esta los **puntúa*
   [+] social       → 3 finding(s)
   [+] identity     → 2 finding(s)
 
-  Exposure Score: 74/100  [HIGH]
-  [████████████████░░░░] HIGH
+  Observed Exposure: 73/100  [HIGH]
+  Source coverage: complete (6/6 completed, 0 partial) [simulated]
 
   HTML report → osint_demo_example_com_20240115.html
 ```
@@ -72,8 +72,8 @@ La mayoría de herramientas OSINT solo **recolectan datos**. Esta los **puntúa*
 
 ```bash
 git clone https://github.com/dr3wh4k/OSINT-Exposure-Score.git
-cd osint-exposure-score
-pip install -e .
+cd OSINT-Exposure-Score
+python -m pip install -e .
 ```
 
 **Requisitos:** Python 3.10+ · Las API keys son todas opcionales.
@@ -85,10 +85,10 @@ pip install -e .
 ### Sin API keys (demo)
 
 ```bash
-osint-score --demo
+osint-score --demo --format both --output demo-cobertura
 ```
 
-Genera un reporte HTML completo con datos realistas. Cero configuración.
+Genera un informe HTML y un JSON con datos simulados, sin claves de API. [Ver ejemplo HTML](osint_demo_report.html) · [Ver ejemplo JSON](osint_demo_report.json).
 
 ### Escanear tu propio email
 
@@ -146,6 +146,21 @@ score = (breach × 0.40) + (network × 0.25) + (social × 0.20) + (identity × 0
 Los pesos son totalmente configurables en `osint_score/scoring/weights.yaml`.
 
 ---
+
+## Cobertura de fuentes
+
+El score mide la exposición observada. La sección **Source coverage** del HTML y el objeto `coverage` del JSON indican qué fuentes se consultaron y qué partes del análisis faltan.
+
+| Estado | Significado |
+|--------|-------------|
+| `checked` | Consulta completada. Cero hallazgos es un resultado válido. |
+| `partial` | Parte de la consulta aportó datos y otra quedó incompleta. |
+| `skipped` | Faltaron credenciales, datos de entrada o una condición previa. |
+| `failed` | Falló la consulta o el colector. |
+| `not_selected` | El colector quedó fuera del alcance seleccionado. |
+| `manual` | Se generaron sugerencias sin consultar una fuente externa. |
+
+La cobertura se calcula sobre las fuentes automatizadas de los colectores seleccionados. Si es parcial, el score refleja las observaciones disponibles. Si es insuficiente, el HTML muestra la puntuación como no disponible y el JSON devuelve `null` en `total_score` y `risk_level`.
 
 ## Fuentes integradas
 

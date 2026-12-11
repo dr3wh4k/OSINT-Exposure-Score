@@ -1,0 +1,57 @@
+# OSINT Exposure Score — Scoring Weights Configuration
+# Each finding type and severity contribute points toward the total score (0-100).
+# Adjust these weights to match your threat model.
+
+# ─────────────────────────────────────────────
+# Severity base points (before type multiplier)
+# ─────────────────────────────────────────────
+severity_base:
+  critical: 30
+  high:     18
+  medium:   10
+  low:       4
+  info:      1
+
+# ─────────────────────────────────────────────
+# Per-type multipliers (multiplied by severity_base)
+# ─────────────────────────────────────────────
+type_multipliers:
+  breach:                1.4   # Direct credential exposure — highest risk
+  credential_leak:       1.5
+  cve:                   1.3   # Publicly exploitable vulnerability
+  exposed_service:       1.0
+  github_exposure:       1.2
+  github_config_exposure: 1.1
+  subdomain_exposure:    0.5
+  email_exposure:        0.7
+  employee_exposure:     0.8
+  email_indexed:         0.4
+  google_dorks:          0.2   # Informational only
+
+# ─────────────────────────────────────────────
+# Category weights (how each collector's sub-score
+# contributes to the total score, must sum to 1.0)
+# ─────────────────────────────────────────────
+category_weights:
+  breach:   0.40   # Credential breaches are the most critical signal
+  network:  0.25   # Exposed infrastructure
+  social:   0.20   # Code / public presence leaks
+  identity: 0.15   # Email indexing / employee enumeration
+
+# ─────────────────────────────────────────────
+# Score caps per category (max points before weighting)
+# ─────────────────────────────────────────────
+category_caps:
+  breach:   100
+  network:  100
+  social:   100
+  identity: 100
+
+# ─────────────────────────────────────────────
+# Risk level thresholds (final score 0-100)
+# ─────────────────────────────────────────────
+risk_levels:
+  critical: 75
+  high:     50
+  medium:   25
+  low:       0

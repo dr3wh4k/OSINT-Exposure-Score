@@ -1,0 +1,373 @@
+{
+  "target": {
+    "email": "demo@example.com",
+    "domain": "example.com",
+    "name": "Demo User"
+  },
+  "scan_timestamp": "2026-12-11T07:32:05.285477Z",
+  "findings": [
+    {
+      "type": "breach",
+      "source": "HaveIBeenPwned",
+      "severity": "critical",
+      "title": "Breach: LinkedIn (2016)",
+      "description": "Account found in 'LinkedIn' breach (2016-05-17). Exposed data: Email addresses, Passwords. Password likely compromised.",
+      "collector": "breach",
+      "points": 42.0,
+      "timestamp": "2016-05-17"
+    },
+    {
+      "type": "breach",
+      "source": "HaveIBeenPwned",
+      "severity": "critical",
+      "title": "Breach: Adobe (2013)",
+      "description": "Account found in 'Adobe' breach (2013-10-04). Exposed data: Email addresses, Password hints, Usernames.",
+      "collector": "breach",
+      "points": 42.0,
+      "timestamp": "2013-10-04"
+    },
+    {
+      "type": "credential_leak",
+      "source": "DeHashed",
+      "severity": "critical",
+      "title": "Credential leak: combo_list_2022",
+      "description": "Record found in 'combo_list_2022'. Password exposed. Username: demo_user",
+      "collector": "breach",
+      "points": 45.0
+    },
+    {
+      "type": "exposed_service",
+      "source": "Shodan",
+      "severity": "critical",
+      "title": "Open port 3306/tcp — MySQL",
+      "description": "Service 'MySQL 8.0.27' exposed on 203.0.113.42:3306. Database exposed to public internet.",
+      "collector": "network",
+      "points": 30.0
+    },
+    {
+      "type": "cve",
+      "source": "Shodan",
+      "severity": "critical",
+      "title": "CVE: CVE-2021-44228 on port 8080",
+      "description": "Log4Shell vulnerability detected on exposed service. CVSS: 10.0",
+      "collector": "network",
+      "points": 39.0
+    },
+    {
+      "type": "exposed_service",
+      "source": "Shodan",
+      "severity": "high",
+      "title": "Open port 22/tcp — SSH",
+      "description": "SSH service exposed on 203.0.113.42:22. OpenSSH 7.4.",
+      "collector": "network",
+      "points": 18.0
+    },
+    {
+      "type": "subdomain_exposure",
+      "source": "crt.sh",
+      "severity": "info",
+      "title": "14 subdomain(s) found via CT logs",
+      "description": "Certificate Transparency logs reveal 14 subdomains. Sample: api.example.com, staging.example.com, dev.example.com, admin.example.com, mail.example.com ...",
+      "collector": "network",
+      "points": 0.5
+    },
+    {
+      "type": "github_exposure",
+      "source": "GitHub",
+      "severity": "high",
+      "title": "Email in GitHub: acmecorp/backend-api",
+      "description": "Email found in 'acmecorp/backend-api' at path 'config/database.yml'. Possible secrets: API Key.",
+      "collector": "social",
+      "points": 21.6
+    },
+    {
+      "type": "github_config_exposure",
+      "source": "GitHub",
+      "severity": "high",
+      "title": "Domain in config file: demo-org/infra-scripts",
+      "description": "Domain 'example.com' found in '.env.example' of repo 'demo-org/infra-scripts'. File may contain sensitive configuration.",
+      "collector": "social",
+      "points": 19.8
+    },
+    {
+      "type": "google_dorks",
+      "source": "Google Dorks (manual)",
+      "severity": "info",
+      "title": "4 Google dork queries generated",
+      "description": "These dork queries can reveal indexed sensitive files. Run them manually in Google or via Google Custom Search API.",
+      "collector": "social",
+      "points": 0.2
+    },
+    {
+      "type": "email_exposure",
+      "source": "Hunter.io",
+      "severity": "high",
+      "title": "47 email(s) indexed for example.com",
+      "description": "Hunter.io has 47 publicly indexed emails for 'Example Corp'. Email pattern detected: {first}@example.com. This enables targeted phishing and social engineering.",
+      "collector": "identity",
+      "points": 12.6
+    },
+    {
+      "type": "employee_exposure",
+      "source": "Hunter.io",
+      "severity": "medium",
+      "title": "Employee exposed: alice@example.com",
+      "description": "Employee 'alice@example.com' with role 'CTO' is publicly indexed. LinkedIn: linkedin.com/in/alice-example Confidence: 95%",
+      "collector": "identity",
+      "points": 8.0
+    }
+  ],
+  "findings_count": 12,
+  "severity_counts": {
+    "critical": 5,
+    "high": 4,
+    "medium": 1,
+    "low": 0,
+    "info": 2
+  },
+  "collector_meta": {
+    "breach": {
+      "email": "demo@example.com",
+      "total_breaches": 3
+    },
+    "network": {
+      "domain": "example.com",
+      "total": 4
+    },
+    "social": {
+      "email": "demo@example.com",
+      "domain": "example.com",
+      "total": 3
+    },
+    "identity": {
+      "domain": "example.com",
+      "email": "demo@example.com",
+      "total": 2
+    }
+  },
+  "coverage": {
+    "mode": "demo",
+    "status": "complete",
+    "planned_sources": 6,
+    "completed_sources": 6,
+    "partial_sources": 0,
+    "sources": {
+      "hibp": {
+        "name": "Have I Been Pwned",
+        "collector": "breach",
+        "status": "checked",
+        "reason": null,
+        "findings_count": 2
+      },
+      "dehashed": {
+        "name": "DeHashed",
+        "collector": "breach",
+        "status": "checked",
+        "reason": null,
+        "findings_count": 1
+      },
+      "shodan": {
+        "name": "Shodan",
+        "collector": "network",
+        "status": "checked",
+        "reason": null,
+        "findings_count": 3
+      },
+      "crtsh": {
+        "name": "crt.sh",
+        "collector": "network",
+        "status": "checked",
+        "reason": null,
+        "findings_count": 1
+      },
+      "github": {
+        "name": "GitHub",
+        "collector": "social",
+        "status": "checked",
+        "reason": null,
+        "findings_count": 2
+      },
+      "google_manual": {
+        "name": "Google (manual)",
+        "collector": "social",
+        "status": "manual",
+        "reason": "queries_generated",
+        "findings_count": null
+      },
+      "hunter": {
+        "name": "Hunter.io",
+        "collector": "identity",
+        "status": "checked",
+        "reason": null,
+        "findings_count": 2
+      }
+    }
+  },
+  "total_score": 73,
+  "risk_level": "HIGH",
+  "category_scores": {
+    "breach": 100,
+    "network": 87.5,
+    "social": 41.6,
+    "identity": 20.6
+  },
+  "scored_findings": [
+    {
+      "type": "breach",
+      "source": "HaveIBeenPwned",
+      "severity": "critical",
+      "title": "Breach: LinkedIn (2016)",
+      "description": "Account found in 'LinkedIn' breach (2016-05-17). Exposed data: Email addresses, Passwords. Password likely compromised.",
+      "collector": "breach",
+      "points": 42.0,
+      "timestamp": "2016-05-17"
+    },
+    {
+      "type": "breach",
+      "source": "HaveIBeenPwned",
+      "severity": "critical",
+      "title": "Breach: Adobe (2013)",
+      "description": "Account found in 'Adobe' breach (2013-10-04). Exposed data: Email addresses, Password hints, Usernames.",
+      "collector": "breach",
+      "points": 42.0,
+      "timestamp": "2013-10-04"
+    },
+    {
+      "type": "credential_leak",
+      "source": "DeHashed",
+      "severity": "critical",
+      "title": "Credential leak: combo_list_2022",
+      "description": "Record found in 'combo_list_2022'. Password exposed. Username: demo_user",
+      "collector": "breach",
+      "points": 45.0
+    },
+    {
+      "type": "exposed_service",
+      "source": "Shodan",
+      "severity": "critical",
+      "title": "Open port 3306/tcp — MySQL",
+      "description": "Service 'MySQL 8.0.27' exposed on 203.0.113.42:3306. Database exposed to public internet.",
+      "collector": "network",
+      "points": 30.0
+    },
+    {
+      "type": "cve",
+      "source": "Shodan",
+      "severity": "critical",
+      "title": "CVE: CVE-2021-44228 on port 8080",
+      "description": "Log4Shell vulnerability detected on exposed service. CVSS: 10.0",
+      "collector": "network",
+      "points": 39.0
+    },
+    {
+      "type": "exposed_service",
+      "source": "Shodan",
+      "severity": "high",
+      "title": "Open port 22/tcp — SSH",
+      "description": "SSH service exposed on 203.0.113.42:22. OpenSSH 7.4.",
+      "collector": "network",
+      "points": 18.0
+    },
+    {
+      "type": "subdomain_exposure",
+      "source": "crt.sh",
+      "severity": "info",
+      "title": "14 subdomain(s) found via CT logs",
+      "description": "Certificate Transparency logs reveal 14 subdomains. Sample: api.example.com, staging.example.com, dev.example.com, admin.example.com, mail.example.com ...",
+      "collector": "network",
+      "points": 0.5
+    },
+    {
+      "type": "github_exposure",
+      "source": "GitHub",
+      "severity": "high",
+      "title": "Email in GitHub: acmecorp/backend-api",
+      "description": "Email found in 'acmecorp/backend-api' at path 'config/database.yml'. Possible secrets: API Key.",
+      "collector": "social",
+      "points": 21.6
+    },
+    {
+      "type": "github_config_exposure",
+      "source": "GitHub",
+      "severity": "high",
+      "title": "Domain in config file: demo-org/infra-scripts",
+      "description": "Domain 'example.com' found in '.env.example' of repo 'demo-org/infra-scripts'. File may contain sensitive configuration.",
+      "collector": "social",
+      "points": 19.8
+    },
+    {
+      "type": "google_dorks",
+      "source": "Google Dorks (manual)",
+      "severity": "info",
+      "title": "4 Google dork queries generated",
+      "description": "These dork queries can reveal indexed sensitive files. Run them manually in Google or via Google Custom Search API.",
+      "collector": "social",
+      "points": 0.2
+    },
+    {
+      "type": "email_exposure",
+      "source": "Hunter.io",
+      "severity": "high",
+      "title": "47 email(s) indexed for example.com",
+      "description": "Hunter.io has 47 publicly indexed emails for 'Example Corp'. Email pattern detected: {first}@example.com. This enables targeted phishing and social engineering.",
+      "collector": "identity",
+      "points": 12.6
+    },
+    {
+      "type": "employee_exposure",
+      "source": "Hunter.io",
+      "severity": "medium",
+      "title": "Employee exposed: alice@example.com",
+      "description": "Employee 'alice@example.com' with role 'CTO' is publicly indexed. LinkedIn: linkedin.com/in/alice-example Confidence: 95%",
+      "collector": "identity",
+      "points": 8.0
+    }
+  ],
+  "remediations": [
+    {
+      "severity": "critical",
+      "type": "breach",
+      "advice": "Rotate all passwords found in breach data immediately. Enable MFA on all accounts. Use a password manager."
+    },
+    {
+      "severity": "critical",
+      "type": "credential_leak",
+      "advice": "Credentials were found in a data dump. Change them now and check for reuse across services."
+    },
+    {
+      "severity": "critical",
+      "type": "cve",
+      "advice": "Patch exposed services with known CVEs. Consider WAF or IP allowlisting."
+    },
+    {
+      "severity": "high",
+      "type": "exposed_service",
+      "advice": "Restrict exposed ports via firewall rules. Disable unnecessary services. Never expose databases (MySQL, Redis, MongoDB) to the public internet."
+    },
+    {
+      "severity": "high",
+      "type": "github_config_exposure",
+      "advice": "Move config files with credentials out of version control. Add .env to .gitignore and use environment variables."
+    },
+    {
+      "severity": "high",
+      "type": "github_exposure",
+      "advice": "Audit public GitHub repos for secrets. Use git-secrets or truffleHog. Rotate any exposed tokens or API keys immediately."
+    },
+    {
+      "severity": "medium",
+      "type": "subdomain_exposure",
+      "advice": "Audit all subdomains. Remove unused ones to reduce attack surface. Check for subdomain takeover vulnerabilities."
+    },
+    {
+      "severity": "medium",
+      "type": "employee_exposure",
+      "advice": "Reduce public employee information. Use role-based email aliases. Implement phishing simulation training."
+    },
+    {
+      "severity": "medium",
+      "type": "email_exposure",
+      "advice": "Use email aliases for public-facing addresses. Train employees on phishing awareness."
+    }
+  ]
+}
